@@ -1,18 +1,18 @@
 /* ==========================================================================
-   DESIGN TOKENS — Дизайн-система проекта
+   DESIGN TOKENS — дизайн-система проекта
    ========================================================================== */
 
 :root {
   /* --- Цвета бренда --- */
-  --color-primary: #1f4e79; /* Основной: тёмно-синий, доверие/надёжность */
+  --color-primary: #1f4e79;
   --color-primary-dark: #163a5a;
   --color-primary-light: #2b6ba5;
-  --color-accent: #184e2a; /* Акцент: Изумрудный */
+  --color-accent: #184e2a;
   --color-accent-hover: #1a5b30;
 
   /* --- Нейтральные --- */
   --color-bg: #ffffff;
-  --color-bg-alt: #f5f7fa; /* Фон чередующихся секций */
+  --color-bg-alt: #f5f7fa;
   --color-bg-dark: #101a24;
   --color-text: #1a1a1a;
   --color-text-muted: #5b6670;
@@ -27,16 +27,23 @@
   --font-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-heading: var(--font-base);
 
-  /* Модульная шкала (1.250 — major third) */
+  /* Веса для variable font */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* Модульная шкала (коэффициент 1.2 — minor third, база 16px) */
   --fs-xs: 0.75rem; /* 12px */
   --fs-sm: 0.875rem; /* 14px */
   --fs-base: 1rem; /* 16px */
-  --fs-md: 1.125rem; /* 18px */
-  --fs-lg: 1.375rem; /* 22px */
-  --fs-xl: 1.75rem; /* 28px */
-  --fs-2xl: 2.25rem; /* 36px */
-  --fs-3xl: 3rem; /* 48px */
-  --fs-4xl: clamp(2.5rem, 5vw, 4rem); /* Плавный заголовок */
+  --fs-md: 1.2rem; /* 19.2px */
+  --fs-lg: 1.44rem; /* 23px */
+  --fs-xl: 1.728rem; /* 27.6px */
+  --fs-2xl: 2.074rem; /* 33.2px */
+  --fs-3xl: 2.488rem; /* 39.8px */
+  --fs-4xl: clamp(2.5rem, 1.85rem + 3.2vw, 3.5rem); /* от 40px до 56px */
 
   /* --- Отступы (шкала ×4) --- */
   --space-1: 0.25rem;

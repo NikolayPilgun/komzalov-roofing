@@ -1,10 +1,15 @@
 /* ==========================================================================
-   GLOBAL — Базовая типографика, контейнеры, утилиты
+   GLOBAL — базовая типографика, контейнеры, утилиты
    ========================================================================== */
+
+:root {
+  color-scheme: light;
+}
 
 body {
   font-family: var(--font-base);
   font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
   color: var(--color-text);
   background-color: var(--color-bg);
 }
@@ -14,16 +19,19 @@ h2,
 h3,
 h4 {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: var(--color-text);
 }
 
 h1 {
   font-size: var(--fs-4xl);
+  letter-spacing: -0.02em;
 }
+
 h2 {
   font-size: var(--fs-3xl);
 }
+
 h3 {
   font-size: var(--fs-xl);
 }
@@ -53,6 +61,7 @@ h3 {
   }
 }
 
+/* Намеренно меньше h2: подзаголовок секции не конкурирует с заголовком страницы */
 .section__title {
   font-size: var(--fs-2xl);
   margin-bottom: var(--space-3);
@@ -69,23 +78,11 @@ h3 {
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
-  transition: outline-offset 0.1s;
 }
 
-/* --- тест цветов --- */
-
-.test1 {
-  width: 300px;
-  height: 300px;
-  background-color: var(--color-accent);
-  color: aliceblue;
-  font-size: 40px;
-}
-.test2 {
-  width: 300px;
-  height: 300px;
-  background-color: var(--color-accent-hover);
-  color: aliceblue;
-  font-size: 40px;
+/* Ссылки внутри текста остаются различимыми */
+main a:not([class]) {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }

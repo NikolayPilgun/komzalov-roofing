@@ -4,51 +4,79 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1f4e79" />
+    <meta name="format-detection" content="telephone=no" />
 
     <!-- SEO -->
-    <title>ИП Комзалов</title>
+    <title>ИП Комзалов — кровельные работы.</title>
     <meta
       name="description"
-      content="Строительство, ремонт и обслуживание крыш любой сложности. Сопутствующие строительно-монтажные работы. Опытные мастера, гарантия качества. Закажите бесплатный расчёт."
+      content="Строительство, ремонт и обслуживание крыш любой сложности. Опытные мастера, гарантия качества. Бесплатный расчёт стоимости."
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://example.ru/" />
+    <link rel="canonical" href="https://komzalov.ru/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Кровельные и строительно-монтажные работы" />
+    <meta property="og:site_name" content="ИП Комзалов" />
+    <meta property="og:title" content="ИП Комзалов — кровельные и строительно-монтажные работы" />
     <meta
       property="og:description"
       content="Монтаж, ремонт и обслуживание крыш любой сложности. Расчёт стоимости за 5 минут."
     />
-    <meta property="og:image" content="https://example.ru/assets/images/og-cover.jpg" />
-    <meta property="og:url" content="https://example.ru/" />
+    <meta property="og:image" content="https://komzalov.ru/assets/images/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Кровельные работы ИП Комзалов" />
+    <meta property="og:url" content="https://komzalov.ru/" />
     <meta property="og:locale" content="ru_RU" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ИП Комзалов — кровельные и строительно-монтажные работы" />
+    <meta
+      name="twitter:description"
+      content="Монтаж, ремонт и обслуживание крыш любой сложности. Расчёт стоимости за 5 минут."
+    />
+    <meta name="twitter:image" content="https://komzalov.ru/assets/images/og-cover.jpg" />
+
+    <!-- Предзагрузка основного шрифта -->
+    <link
+      rel="preload"
+      href="/assets/fonts/InterVariable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Стили -->
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="/css/style.css" />
 
-    <!-- Скрипты (defer — не блокирует рендеринг) -->
-    <script src="js/main.js" defer></script>
+    <!-- Скрипты -->
+    <script src="/js/main.js" defer></script>
   </head>
   <body>
     <header class="header" id="header">
-      <!-- Шапка будет добавлена на следующем этапе -->
+      <!-- Шапка: логотип, навигация, телефон -->
     </header>
 
-    <main>
-      <!-- Секции лендинга будут добавляться постепенно -->
-      <div class="test1">Цвет 1</div>
-      <div class="test2">Цвет 2</div>
-
-      <section class="hero section" id="hero"></section>
+    <main id="main">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Кровельные и строительно-монтажные работы</h1>
+        <!-- Секция hero -->
+      </section>
     </main>
 
     <footer class="footer">
       <!-- Футер -->
     </footer>
+
+    <noscript>
+      <p>Для полной работы сайта включите JavaScript в браузере.</p>
+    </noscript>
   </body>
 </html>
