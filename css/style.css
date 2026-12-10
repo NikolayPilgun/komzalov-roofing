@@ -8,8 +8,9 @@
 @import url('variables.css'); /* 1. токены */
 @import url('reset.css'); /* 2. сброс */
 @import url('global.css'); /* 3. глобальные */
+@import url('components/header.css');
 
 /* 4. компоненты  */
-/* @import url('components/header.css'); */
+
 /* @import url('components/hero.css'); */
 /* @import url('components/footer.css'); */

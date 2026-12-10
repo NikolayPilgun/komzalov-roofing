@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1f4e79" />
+    <meta name="theme-color" content="#101a24" />
     <meta name="format-detection" content="telephone=no" />
 
     <!-- SEO -->
-    <title>ИП Комзалов — кровельные работы.</title>
+    <title>ИП Комзалов — кровельные работы. Строительство и ремонт крыш любой сложности</title>
     <meta
       name="description"
-      content="Строительство, ремонт и обслуживание крыш любой сложности. Опытные мастера, гарантия качества. Бесплатный расчёт стоимости."
+      content="Строительство, ремонт и обслуживание крыш любой сложности. Опытные мастера, гарантия качества, бесплатный расчёт стоимости. ИП Комзалов Илья Александрович."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://komzalov.ru/" />
@@ -56,27 +56,134 @@
     <!-- Стили -->
     <link rel="stylesheet" href="/css/style.css" />
 
-    <!-- Скрипты -->
-    <script src="/js/main.js" defer></script>
+    <!-- Скрипт -->
+    <script type="module" src="/js/main.js"></script>
   </head>
   <body>
     <header class="header" id="header">
-      <!-- Шапка: логотип, навигация, телефон -->
+      <div class="container header__container">
+        <!-- 1. Логотип -->
+        <a
+          href="#hero"
+          class="header__brand"
+          aria-label="ИП Комзалов Илья Александрович — на главную"
+        >
+          <span class="header__logo-icon" aria-hidden="true">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 34 34"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M3 17L17 4L31 17"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M7 13.5V28C7 28.5523 7.44772 29 8 29H26C26.5523 29 27 28.5523 27 28V13.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                opacity="0.55"
+              />
+              <path
+                d="M12 29V19H22V29"
+                stroke="var(--color-accent)"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="header__brand-info">
+            <span class="header__brand-title">ИП Комзалов</span>
+            <span class="header__brand-desc">Кровельные системы и СМР</span>
+          </span>
+        </a>
+
+        <!-- 2. Навигация Desktop -->
+        <nav class="header__nav" aria-label="Основная навигация">
+          <ul class="header__menu">
+            <li><a href="#services" class="header__menu-link">Услуги</a></li>
+            <li><a href="#portfolio" class="header__menu-link">Объекты</a></li>
+            <li><a href="#technology" class="header__menu-link">Технологии</a></li>
+            <li><a href="#pricing" class="header__menu-link">Калькулятор</a></li>
+            <li><a href="#contacts" class="header__menu-link">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <!-- 3. Телефон + бургер -->
+        <div class="header__actions">
+          <!-- TODO: заменить на реальный номер -->
+          <a
+            href="tel:+79990000000"
+            class="header__phone-badge"
+            aria-label="Позвонить: +7 999 000-00-00"
+          >
+            <span class="header__phone-icon" aria-hidden="true">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+            </span>
+            <span class="header__phone-content">
+              <span class="header__phone-number">+7 (999) 000-00-00</span>
+              <span class="header__phone-status">Пн–Вс 8:00–21:00</span>
+            </span>
+          </a>
+
+          <button
+            type="button"
+            class="header__burger"
+            id="burgerBtn"
+            aria-label="Открыть навигационное меню"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <main id="main">
-      <section class="hero" id="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">Кровельные и строительно-монтажные работы</h1>
-        <!-- Секция hero -->
-      </section>
-    </main>
+    <!-- ============================================================
+         ПАНЕЛЬ МЕНЮ И ЗАТЕМНЕНИЕ — вне <header>.
+         top задаётся через --header-h (выставляется из JS).
+         ============================================================ -->
+    <div class="header__backdrop" id="headerBackdrop" aria-hidden="true"></div>
 
-    <footer class="footer">
-      <!-- Футер -->
-    </footer>
+    <div class="header__panel" id="mobileDrawer" aria-hidden="true">
+      <div class="header__panel-nav">
+        <ul class="header__panel-list">
+          <li><a href="#services" class="header__panel-link">Услуги и цены</a></li>
+          <li><a href="#portfolio" class="header__panel-link">Выполненные объекты</a></li>
+          <li><a href="#technology" class="header__panel-link">Кровельные технологии</a></li>
+          <li><a href="#pricing" class="header__panel-link">Расчёт стоимости</a></li>
+          <li><a href="#about" class="header__panel-link">О мастере — ИП Комзалов</a></li>
+          <li><a href="#contacts" class="header__panel-link">Контакты</a></li>
+        </ul>
+      </div>
 
-    <noscript>
-      <p>Для полной работы сайта включите JavaScript в браузере.</p>
-    </noscript>
+      <div class="header__panel-footer">
+        <a href="tel:+79990000000" class="header__panel-phone">+7 (999) 000-00-00</a>
+        <span class="header__panel-note">Пн–Вс 8:00–21:00</span>
+        <a href="#pricing" class="header__panel-btn">Вызвать инженера на замер</a>
+      </div>
+    </div>
   </body>
 </html>

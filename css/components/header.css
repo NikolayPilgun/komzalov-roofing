@@ -1,0 +1,474 @@
+/* ==========================================================================
+   HEADER COMPONENT
+   Меню — fixed-панель под шапкой. Высота шапки в --header-h (задаёт JS).
+   ========================================================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: var(--color-bg-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.header.is-scrolled {
+  background-color: #0b131b;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 64px;
+  padding-block: var(--space-2);
+}
+
+/* --- Бренд --- */
+.header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  flex-shrink: 1;
+  overflow: hidden;
+  color: var(--color-text-inverse);
+}
+
+.header__logo-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.header__brand:hover .header__logo-icon {
+  background: rgba(230, 126, 34, 0.15);
+  border-color: rgba(230, 126, 34, 0.4);
+}
+
+.header__brand-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.header__brand-title {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header__brand-desc {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Десктоп-навигация --- */
+.header__nav {
+  display: none;
+}
+
+.header__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.header__menu-link {
+  position: relative;
+  display: block;
+  padding-block: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.header__menu-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-accent);
+  transition: width var(--transition);
+}
+
+.header__menu-link:hover,
+.header__menu-link:focus-visible {
+  color: #fff;
+}
+
+.header__menu-link:hover::after,
+.header__menu-link:focus-visible::after {
+  width: 100%;
+}
+
+/* --- Правый блок --- */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.header__phone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.header__phone-badge:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.header__phone-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: var(--color-accent);
+}
+
+.header__phone-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header__phone-number {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.header__phone-status {
+  font-size: 10px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+/* --- Бургер --- */
+.header__burger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.header__burger:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.header__burger:active {
+  transform: scale(0.94);
+}
+
+.header__burger.is-active {
+  background-color: rgba(230, 126, 34, 0.18);
+  border-color: rgba(230, 126, 34, 0.45);
+}
+
+.header__burger-line {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #fff;
+  transition:
+    transform 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.2s ease;
+}
+
+.header__burger.is-active .header__burger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.header__burger.is-active .header__burger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.header__burger.is-active .header__burger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --- Затемнение: строго под шапкой --- */
+.header__backdrop {
+  position: fixed;
+  top: var(--header-h, 64px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  background-color: rgba(5, 10, 15, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.header__backdrop.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Панель: под шапкой, выезжает справа --- */
+.header__panel {
+  position: fixed;
+  top: var(--header-h, 64px);
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  width: min(88vw, 360px);
+  max-width: 100%;
+  padding: var(--space-4) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  background-color: #fff;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.22);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translate3d(100%, 0, 0);
+  visibility: hidden;
+  transition-property: transform, visibility;
+  transition-duration: 0.34s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header__panel.is-active {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+}
+
+.header__panel-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.header__panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header__panel-link {
+  display: block;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--color-text);
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.header__panel-link:hover,
+.header__panel-link:focus-visible {
+  background-color: var(--color-bg-alt);
+  color: var(--color-primary);
+}
+
+.header__panel-footer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.header__panel-phone {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--color-primary-dark);
+}
+
+.header__panel-note {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.header__panel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color var(--transition);
+}
+
+.header__panel-btn:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .header__brand-title {
+    font-size: var(--fs-md);
+  }
+
+  .header__brand-desc {
+    font-size: var(--fs-xs);
+  }
+
+  .header__logo-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .header__container {
+    min-height: 68px;
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .header__nav {
+    display: block;
+  }
+
+  .header__burger {
+    display: none;
+  }
+
+  .header__container {
+    min-height: 76px;
+    padding-block: var(--space-3);
+  }
+
+  .header__phone-badge {
+    padding: 10px 16px;
+  }
+
+  .header__panel,
+  .header__backdrop {
+    display: none;
+  }
+}
+
+/* Узкие экраны: телефон → круглая иконка */
+@media (max-width: 509px) {
+  .header__phone-badge {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .header__phone-content {
+    display: none;
+  }
+
+  .header__phone-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .header__brand-desc {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .header__brand-title {
+    font-size: 14px;
+  }
+
+  .header__logo-icon {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .header__brand {
+    gap: 6px;
+  }
+}
+
+@media (max-height: 560px) {
+  .header__panel {
+    padding-block: var(--space-3);
+  }
+
+  .header__panel-link {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--fs-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__panel,
+  .header__backdrop,
+  .header__burger-line {
+    transition: none !important;
+  }
+}
