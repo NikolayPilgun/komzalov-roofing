@@ -1,0 +1,91 @@
+/* ==========================================================================
+   GLOBAL — Базовая типографика, контейнеры, утилиты
+   ========================================================================== */
+
+body {
+  font-family: var(--font-base);
+  font-size: var(--fs-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: var(--fs-4xl);
+}
+h2 {
+  font-size: var(--fs-3xl);
+}
+h3 {
+  font-size: var(--fs-xl);
+}
+
+/* --- Контейнер --- */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* --- Секции --- */
+.section {
+  padding-block: var(--space-10);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-12);
+  }
+}
+
+.section__title {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--space-3);
+}
+
+.section__subtitle {
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+  max-width: 680px;
+  margin-bottom: var(--space-6);
+}
+
+/* --- Доступность: фокус --- */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+  transition: outline-offset 0.1s;
+}
+
+/* --- тест цветов --- */
+
+.test1 {
+  width: 300px;
+  height: 300px;
+  background-color: var(--color-accent);
+  color: aliceblue;
+  font-size: 40px;
+}
+.test2 {
+  width: 300px;
+  height: 300px;
+  background-color: var(--color-accent-hover);
+  color: aliceblue;
+  font-size: 40px;
+}
