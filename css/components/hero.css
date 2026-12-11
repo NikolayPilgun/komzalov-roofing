@@ -1,7 +1,7 @@
 /* ==========================================================================
    HERO — первая секция
    Mobile First: фото сверху, текст под ним.
-   Десктоп (от 1024px): текст слева, фото справа.
+   Десктоп (от 1024px): текст слева, фото справа (через grid-column).
    ========================================================================== */
 
 .hero {
@@ -12,7 +12,7 @@
   overflow: hidden;
 }
 
-/* Тёплое свечение изумрудным — перекликается с кнопкой и смягчает тёмный фон */
+/* Мягкое свечение — перекликается с акцентом и смягчает тёмный фон */
 .hero::before {
   content: '';
   position: absolute;
@@ -23,8 +23,8 @@
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(30, 142, 62, 0.22) 0%,
-    rgba(30, 142, 62, 0) 68%
+    rgba(124, 179, 227, 0.16) 0%,
+    rgba(124, 179, 227, 0) 68%
   );
   pointer-events: none;
 }
@@ -42,7 +42,7 @@
    -------------------------------------------------------------------------- */
 
 .hero__media {
-  order: -1; /* на мобильном фото первое */
+  order: -1;
   position: relative;
   aspect-ratio: 4 / 5;
   max-height: 62vh;
@@ -78,8 +78,8 @@
   gap: var(--space-2);
   padding: var(--space-1) var(--space-3);
   border-radius: 999px;
-  background-color: rgba(16, 26, 36, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(16, 26, 36, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: var(--fs-xs);
@@ -117,7 +117,7 @@
   font-weight: var(--fw-bold);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-primary-light);
+  color: var(--color-primary-on-dark); /* было primary-light: 2.5:1 */
 }
 
 .hero__eyebrow::before {
@@ -138,9 +138,8 @@
   color: var(--color-text-inverse);
 }
 
-/* Акцент — только на смысловом ядре заголовка */
 .hero__title-accent {
-  color: var(--color-primary-light);
+  color: var(--color-primary-on-dark); /* было primary-light: 2.5:1 */
 }
 
 .hero__lead {
@@ -188,7 +187,6 @@
   transition: transform var(--transition);
 }
 
-/* Главная кнопка — изумрудная (--color-accent) */
 .hero__btn--primary {
   background-color: var(--color-accent);
   color: var(--color-text-inverse);
@@ -208,16 +206,15 @@
   transform: translateY(1px);
 }
 
-/* Второстепенная — телефон, прозрачная с обводкой */
 .hero__btn--ghost {
   background-color: transparent;
   color: var(--color-text-inverse);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
 .hero__btn--ghost:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.38);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
 /* --------------------------------------------------------------------------
@@ -239,7 +236,7 @@
   align-items: center;
   gap: var(--space-2);
   font-size: var(--fs-sm);
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.8); /* было 0.7 — впритык */
 }
 
 .hero__feature svg {
@@ -279,6 +276,7 @@
 
   .hero__actions {
     flex-direction: row;
+    flex-wrap: wrap; /* иначе на 640–767px кнопки переполняют строку */
     align-items: center;
     width: auto;
   }
@@ -286,6 +284,7 @@
   .hero__btn {
     width: auto;
     min-width: 240px;
+    flex: 0 1 auto;
   }
 }
 
@@ -305,19 +304,26 @@
     gap: var(--space-10);
   }
 
+  /* Явное размещение: фото в правую колонку, текст в левую.
+     order не меняет DOM-порядок чтения для скринридера. */
   .hero__media {
-    order: 0; /* фото уходит вправо */
-    aspect-ratio: 3 / 4; /* под вертикальный кадр */
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+    aspect-ratio: 3 / 4;
     max-height: 640px;
-    align-self: stretch;
+    align-self: center; /* stretch ломал aspect-ratio */
+  }
+
+  .hero__body {
+    order: 0;
+    grid-column: 1;
+    grid-row: 1;
+    gap: var(--space-4);
   }
 
   .hero__image {
     object-position: center 28%;
-  }
-
-  .hero__body {
-    gap: var(--space-4);
   }
 
   .hero__title {
@@ -339,7 +345,7 @@
   }
 }
 
-/* Высокие узкие экраны (планшет вертикально): фото не должно съесть весь экран */
+/* Вертикальный планшет: фото не должно съесть весь экран */
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
   .hero__media {
     aspect-ratio: 4 / 3;

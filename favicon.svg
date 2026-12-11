@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 60 500 300" width="32" height="32" role="img" aria-label="ИП Комзалов">
+  <title>ИП Комзалов</title>
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="460">
+      <rect width="600" height="460" fill="#ffffff"/>
+      <path d="M 88 300 L 145 227 L 202 300 Z" fill="#000000"/>
+      <path d="M 398 300 L 455 227 L 512 300 Z" fill="#000000"/>
+      <rect x="143.2" y="252" width="10" height="34" fill="#000000"/>
+      <rect x="128" y="267.2" width="34" height="10" fill="#000000"/>
+      <rect x="453.2" y="252" width="10" height="34" fill="#000000"/>
+      <rect x="438" y="267.2" width="34" height="10" fill="#000000"/>
+      <rect x="294" y="228" width="12" height="92" fill="#000000"/>
+      <rect x="270" y="280" width="60" height="12" fill="#000000"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut)">
+    <path fill="#2C2C2C" d="M 60 300 L 145 195 L 230 300 Z"/>
+    <path fill="#2C2C2C" d="M 370 300 L 455 195 L 540 300 Z"/>
+    <rect fill="#0E8A6B" x="128" y="252" width="34" height="34"/>
+    <rect fill="#0E8A6B" x="438" y="252" width="34" height="34"/>
+    <path fill="#2C2C2C" d="M 130 330 L 300 88 L 470 330 L 445 330 L 300 121 L 155 330 Z"/>
+    <path fill="#2C2C2C" d="M 300 160 L 415 320 L 391 320 L 300 192 L 209 320 L 185 320 Z"/>
+    <path fill="#0E8A6B" d="M 130 330 L 155 330 L 155 342 L 130 336 Z"/>
+    <path fill="#0E8A6B" d="M 470 330 L 445 330 L 445 342 L 470 336 Z"/>
+    <path fill="#0E8A6B" d="M 270 320 L 270 262 A 30 30 0 0 1 330 262 L 330 320 Z"/>
+  </g>
+</svg>

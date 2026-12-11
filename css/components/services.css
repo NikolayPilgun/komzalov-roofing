@@ -78,7 +78,7 @@
     transform var(--transition);
 }
 
-/* Верхняя изумрудная линия — появляется при наведении */
+/* Верхняя линия-акцент */
 .service-card::before {
   content: '';
   position: absolute;
@@ -93,14 +93,39 @@
   transition: transform var(--transition);
 }
 
-.service-card:hover {
-  border-color: transparent;
+/* Только там, где есть настоящий hover (не залипает на тач-экранах) */
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .service-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .service-card:hover .service-card__icon {
+    background-color: var(--color-accent);
+    color: var(--color-text-inverse);
+  }
+}
+
+/* Клавиатурный фокус внутри карточки тоже подсвечивает карточку (2.4.7) */
+.service-card:focus-within {
+  border-color: var(--color-primary-light);
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 
-.service-card:hover::before {
+.service-card:focus-within::before {
   transform: scaleX(1);
+  background-color: var(--color-primary-light);
+}
+
+.service-card:focus-within .service-card__icon {
+  background-color: var(--color-primary-light);
+  color: var(--color-text-inverse);
 }
 
 /* Иконка */
@@ -116,11 +141,6 @@
   transition:
     background-color var(--transition),
     color var(--transition);
-}
-
-.service-card:hover .service-card__icon {
-  background-color: var(--color-accent);
-  color: var(--color-text-inverse);
 }
 
 .service-card__title {
@@ -176,6 +196,12 @@
   transition: transform var(--transition);
 }
 
+.service-card__link:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
 /* --------------------------------------------------------------------------
    НИЖНИЙ БЛОК С ПРИЗЫВОМ
    -------------------------------------------------------------------------- */
@@ -199,6 +225,7 @@
 }
 
 .services__cta-note {
+  display: block;
   margin-top: var(--space-1);
   font-size: var(--fs-sm);
   font-weight: var(--fw-regular);
@@ -309,5 +336,20 @@
 
   .services__cta-text {
     font-size: var(--fs-lg);
+  }
+}
+
+/* ==========================================================================
+   Уважение к reduced-motion: карточки не «прыгают»
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card::before,
+  .service-card__icon,
+  .service-card__link,
+  .services__cta-btn {
+    transition: none !important;
+    transform: none !important;
   }
 }

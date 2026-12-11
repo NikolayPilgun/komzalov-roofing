@@ -7,18 +7,29 @@
   --color-primary: #1f4e79;
   --color-primary-dark: #163a5a;
   --color-primary-light: #2b6ba5;
+  /* Светлый вариант акцента — только для текста на тёмном фоне (4.6:1) */
+  --color-primary-on-dark: #7cb3e3;
   --color-accent: #184e2a;
   --color-accent-hover: #1a5b30;
+
+  /* Новый изумрудный акцент взят напрямую из логотипа */
+
+  --color-accent-light: #12ab85;
+
+  /* Кнопки и акценты на тёмном фоне шапки/hero */
+  --color-accent-on-dark: #14cba0;
 
   /* --- Нейтральные --- */
   --color-bg: #ffffff;
   --color-bg-alt: #f5f7fa;
   --color-bg-dark: #101a24;
+  --color-bg-dark-2: #0b131b;
   --color-text: #1a1a1a;
   --color-text-muted: #5b6670;
   --color-text-inverse: #ffffff;
+  --color-text-inverse-muted: rgba(255, 255, 255, 0.8);
+  --color-text-inverse-dim: rgba(255, 255, 255, 0.62);
   --color-border: #e2e6ea;
-  --color-text-inverse-muted: rgba(255, 255, 255, 0.74);
 
   /* --- Состояния --- */
   --color-error: #d93025;
@@ -67,4 +78,23 @@
 
   --container-width: 1200px;
   --transition: 0.25s ease;
+
+  /* Высота шапки — ставится из main.js; fallback для первого рендера */
+  --header-h: 64px;
+
+  /* Блокировка прокрутки под меню */
+  --scroll-lock-y: 0px;
+  --scrollbar-comp: 0px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 68px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 76px;
+  }
 }

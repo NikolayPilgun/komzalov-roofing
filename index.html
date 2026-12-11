@@ -64,42 +64,104 @@
     <!-- ===== Header ===== -->
     <header class="header" id="header">
       <div class="container header__container">
-        <!-- 1. Логотип -->
-        <a
-          href="#hero"
-          class="header__brand"
-          aria-label="ИП Комзалов Илья Александрович — на главную"
-        >
+        <!-- 1. Логотип в шапке (HTML) -->
+        <a href="./" class="header__brand" aria-label="ИП Комзалов Илья Александрович — на главную">
           <span class="header__logo-icon" aria-hidden="true">
             <svg
-              width="32"
-              height="32"
-              viewBox="0 0 34 34"
+              width="34"
+              height="30"
+              viewBox="50 80 500 270"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
+              <!-- Левая и правая малые крыши (контурные) -->
               <path
-                d="M3 17L17 4L31 17"
+                d="M 60 300 L 145 195 L 230 300 M 88 300 L 145 227 L 202 300"
                 stroke="currentColor"
-                stroke-width="2.5"
+                stroke-width="14"
                 stroke-linecap="round"
                 stroke-linejoin="round"
+                opacity="0.75"
               />
               <path
-                d="M7 13.5V28C7 28.5523 7.44772 29 8 29H26C26.5523 29 27 28.5523 27 28V13.5"
+                d="M 370 300 L 455 195 L 540 300 M 398 300 L 455 227 L 512 300"
                 stroke="currentColor"
-                stroke-width="2"
+                stroke-width="14"
                 stroke-linecap="round"
-                opacity="0.55"
+                stroke-linejoin="round"
+                opacity="0.75"
+              />
+
+              <!-- Боковые окна (акцентный цвет логотипа) -->
+              <rect
+                x="128"
+                y="252"
+                width="34"
+                height="34"
+                rx="2"
+                fill="var(--color-accent-on-dark, #12ab85)"
+              />
+              <!-- Оконный переплёт -->
+              <path
+                d="M 145 252 V 286 M 128 269 H 162"
+                stroke="#101a24"
+                stroke-width="4"
+                stroke-linecap="square"
+              />
+
+              <rect
+                x="438"
+                y="252"
+                width="34"
+                height="34"
+                rx="2"
+                fill="var(--color-accent-on-dark, #12ab85)"
               />
               <path
-                d="M12 29V19H22V29"
-                stroke="var(--color-accent)"
-                stroke-width="2"
-                stroke-linejoin="round"
+                d="M 455 252 V 286 M 438 269 H 472"
+                stroke="#101a24"
+                stroke-width="4"
+                stroke-linecap="square"
+              />
+
+              <!-- Центральная большая крыша -->
+              <path
+                d="M 130 330 L 300 88 L 470 330 L 445 330 L 300 121 L 155 330 Z"
+                fill="currentColor"
+              />
+
+              <!-- Внутренняя арка центральной крыши -->
+              <path
+                d="M 300 160 L 415 320 L 391 320 L 300 192 L 209 320 L 185 320 Z"
+                fill="currentColor"
+                opacity="0.9"
+              />
+
+              <!-- Нижние клинья-опоры -->
+              <path
+                d="M 130 330 L 155 330 L 155 342 L 130 336 Z"
+                fill="var(--color-accent-on-dark, #12ab85)"
+              />
+              <path
+                d="M 470 330 L 445 330 L 445 342 L 470 336 Z"
+                fill="var(--color-accent-on-dark, #12ab85)"
+              />
+
+              <!-- Центральное арочное окно -->
+              <path
+                d="M 270 320 L 270 262 A 30 30 0 0 1 330 262 L 330 320 Z"
+                fill="var(--color-accent-on-dark, #12ab85)"
+              />
+              <!-- Оконный переплёт арки -->
+              <path
+                d="M 300 232 V 320 M 270 285 H 330"
+                stroke="#101a24"
+                stroke-width="5"
+                stroke-linecap="square"
               />
             </svg>
           </span>
+
           <span class="header__brand-info">
             <span class="header__brand-title">ИП Комзалов</span>
             <span class="header__brand-desc">Кровельные системы и СМР</span>
@@ -167,7 +229,7 @@
          ПОДЛОЖКА И ПАНЕЛЬ МЕНЮ — вне <header>.
          top: var(--header-h) — ровно под фиксированной шапкой.
          ============================================================ -->
-    <div class="header__backdrop" id="headerBackdrop" aria-hidden="true" inert></div>
+    <div class="header__backdrop" id="headerBackdrop" inert></div>
 
     <div
       class="header__panel"
@@ -177,9 +239,9 @@
       aria-labelledby="mobileDrawerTitle"
       inert
     >
-      <h2 class="visually-hidden" id="mobileDrawerTitle">Навигационное меню</h2>
+      <span class="visually-hidden" id="mobileDrawerTitle">Навигационное меню</span>
 
-      <div class="header__panel-nav">
+      <nav class="header__panel-nav" aria-label="Мобильная навигация">
         <ul class="header__panel-list">
           <li><a href="#services" class="header__panel-link">Услуги и цены</a></li>
           <li><a href="#portfolio" class="header__panel-link">Выполненные объекты</a></li>
@@ -188,8 +250,7 @@
           <li><a href="#about" class="header__panel-link">О мастере — ИП Комзалов</a></li>
           <li><a href="#contacts" class="header__panel-link">Контакты</a></li>
         </ul>
-      </div>
-
+      </nav>
       <div class="header__panel-footer">
         <a href="tel:+79990000000" class="header__panel-phone">+7 (999) 000-00-00</a>
         <span class="header__panel-note">Пн–Вс 8:00–21:00</span>

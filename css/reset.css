@@ -16,14 +16,17 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden; /* fallback для Safari < 16 */
   overflow-x: clip;
 }
 
 body {
   min-height: 100vh;
+  width: 100%;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
   overflow-x: clip;
 }
 
@@ -100,4 +103,25 @@ p {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Печать: фиксированная шапка не должна наезжать на контент */
+@media print {
+  .header,
+  .header__backdrop,
+  .header__panel,
+  .skip-link,
+  .header__burger {
+    display: none !important;
+  }
+
+  body {
+    padding-top: 0 !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+
+  html {
+    scroll-padding-top: 0 !important;
+  }
 }

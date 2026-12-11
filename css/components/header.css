@@ -20,7 +20,7 @@
 }
 
 .header.is-scrolled {
-  background-color: #0b131b;
+  background-color: var(--color-bg-dark-2);
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
 }
 
@@ -36,6 +36,10 @@
 /* Отступ контенту под фиксированную шапку */
 body {
   padding-top: var(--header-h, 64px);
+}
+
+body.is-menu-open {
+  padding-top: 0; /* блокировка прокрутки заменяет отступ */
 }
 
 /* Якоря не уезжают под шапку */
@@ -58,9 +62,9 @@ html {
   transition: transform 0.2s ease;
 }
 
-.skip-link:focus-visible {
+.skip-link:focus {
   transform: translateY(0);
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-primary-light);
   outline-offset: 2px;
 }
 
@@ -90,21 +94,22 @@ html {
 .header__logo-icon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
+  width: 44px;
+  height: 38px;
+  flex: 0 0 44px;
+  padding: 4px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   transition:
     background-color var(--transition),
     border-color var(--transition);
 }
 
 .header__brand:hover .header__logo-icon {
-  background: rgba(230, 126, 34, 0.15);
-  border-color: rgba(230, 126, 34, 0.4);
+  background: rgba(14, 138, 107, 0.15);
+  border-color: rgba(14, 138, 107, 0.45);
 }
 
 .header__brand-info {
@@ -128,7 +133,7 @@ html {
 .header__brand-desc {
   font-size: 11px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--color-text-inverse-dim); /* было 0.55 — не хватало контраста */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -151,7 +156,7 @@ html {
   padding-block: var(--space-2);
   font-size: var(--fs-sm);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.82);
   white-space: nowrap;
   transition: color var(--transition);
 }
@@ -164,7 +169,7 @@ html {
   width: 0;
   height: 2px;
   border-radius: 2px;
-  background-color: var(--color-accent);
+  background-color: var(--color-primary-on-dark);
   transition: width var(--transition);
 }
 
@@ -176,17 +181,6 @@ html {
 .header__menu-link:hover::after,
 .header__menu-link:focus-visible::after {
   width: 100%;
-}
-
-.header__menu-link:focus-visible,
-.header__brand:focus-visible,
-.header__phone-badge:focus-visible,
-.header__burger:focus-visible,
-.header__panel-link:focus-visible,
-.header__panel-phone:focus-visible,
-.header__panel-btn:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
 }
 
 /* --- Правый блок --- */
@@ -222,7 +216,7 @@ html {
   width: 20px;
   height: 20px;
   flex: 0 0 auto;
-  color: var(--color-accent);
+  color: var(--color-primary-on-dark); /* было --color-accent: 1.7:1 */
 }
 
 .header__phone-content {
@@ -239,9 +233,9 @@ html {
 }
 
 .header__phone-status {
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-text-inverse-dim); /* было 0.5 — не хватало контраста */
   white-space: nowrap;
 }
 
@@ -276,8 +270,8 @@ html {
 }
 
 .header__burger.is-active {
-  background-color: rgba(230, 126, 34, 0.18);
-  border-color: rgba(230, 126, 34, 0.45);
+  background-color: rgba(124, 179, 227, 0.18);
+  border-color: rgba(124, 179, 227, 0.45);
 }
 
 .header__burger-line {
@@ -440,18 +434,26 @@ html {
 
 /* ==========================================================================
    БЛОКИРОВКА ПРОКРУТКИ ПОД МЕНЮ
-   Никакого position: fixed на html/body — иначе fixed-шапка потеряет опору.
+
+   ГЛАВНОЕ: html НЕ трогаем через overflow — иначе браузер сбрасывает
+   scrollTop и страница прыгает наверх при открытии меню.
+   Блокируем через body + position: fixed с отрицательным top.
    ========================================================================== */
-html.is-menu-open {
+
+body.is-menu-open {
+  position: fixed;
+  top: calc(-1 * var(--scroll-lock-y, 0px));
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding-right: var(--scrollbar-comp, 0px);
   overflow: hidden;
   overscroll-behavior: none;
 }
 
-html.is-menu-open body {
-  overflow: hidden;
-  height: 100dvh;
+html.is-menu-open {
+  /* Только гасим инерцию. overflow НЕ меняем. */
   overscroll-behavior: none;
-  touch-action: none;
 }
 
 /* ==========================================================================

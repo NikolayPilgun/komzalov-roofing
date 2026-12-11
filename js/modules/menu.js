@@ -13,13 +13,9 @@ export function initMenu() {
   const root = document.documentElement;
   const body = document.body;
 
-  /* Бургер остаётся доступным в шапке — он и есть кнопка закрытия.
-     Инертным становится только контент страницы. */
   const pageRoots = () =>
     [document.getElementById('main'), document.querySelector('footer')].filter(Boolean);
 
-  /* Остальные элементы шапки (лого, навигация, телефон) — вне фокуса,
-     чтобы Tab не уводил из диалога */
   const headerFocusables = () =>
     Array.from(header ? header.querySelectorAll('a[href], button') : []).filter(
       (el) => el !== burgerBtn,
@@ -27,7 +23,11 @@ export function initMenu() {
 
   let isOpen = false;
   let lastFocused = null;
+  let scrollLockY = 0;
   let openViewport = { w: 0, h: 0, scale: 1 };
+
+  /* Исходные tabindex — чтобы вернуть как было */
+  const touchedTabindex = new Map();
 
   function getFocusable() {
     return Array.from(
@@ -37,15 +37,41 @@ export function initMenu() {
     ).filter((el) => el.offsetParent !== null || el === document.activeElement);
   }
 
+  /* ------------------------------------------------------------------
+     БЛОКИРОВКА ПРОКРУТКИ БЕЗ СБРОСА ПОЗИЦИИ
+
+     html НЕ получает overflow: hidden — иначе браузер сбрасывает
+     scrollTop и страница прыгает наверх.
+     Фиксируем body через position: fixed с top: -scrollY.
+     ------------------------------------------------------------------ */
   function lockScroll() {
+    scrollLockY = window.scrollY || root.scrollTop || 0;
+
     const scrollbarWidth = window.innerWidth - root.clientWidth;
-    if (scrollbarWidth > 0) body.style.paddingRight = `${scrollbarWidth}px`;
+    root.style.setProperty('--scrollbar-comp', `${scrollbarWidth > 0 ? scrollbarWidth : 0}px`);
+    root.style.setProperty('--scroll-lock-y', `${scrollLockY}px`);
+
     root.classList.add('is-menu-open');
+    body.classList.add('is-menu-open');
   }
 
   function unlockScroll() {
+    const y = scrollLockY;
+
+    body.classList.remove('is-menu-open');
     root.classList.remove('is-menu-open');
-    body.style.paddingRight = '';
+    root.style.removeProperty('--scrollbar-comp');
+    root.style.removeProperty('--scroll-lock-y');
+    scrollLockY = 0;
+
+    /* Возвращаем страницу ровно туда, где она была */
+    if (Math.abs(window.scrollY - y) > 1) {
+      try {
+        window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+      } catch {
+        window.scrollTo(0, y);
+      }
+    }
   }
 
   function setContentInert(state) {
@@ -54,10 +80,22 @@ export function initMenu() {
       else el.removeAttribute('inert');
     });
 
-    headerFocusables().forEach((el) => {
-      if (state) el.setAttribute('tabindex', '-1');
-      else el.removeAttribute('tabindex');
-    });
+    const items = headerFocusables();
+
+    if (state) {
+      touchedTabindex.clear();
+      items.forEach((el) => {
+        touchedTabindex.set(el, el.getAttribute('tabindex'));
+        el.setAttribute('tabindex', '-1');
+      });
+    } else {
+      touchedTabindex.forEach((value, el) => {
+        if (!document.contains(el)) return;
+        if (value === null) el.removeAttribute('tabindex');
+        else el.setAttribute('tabindex', value);
+      });
+      touchedTabindex.clear();
+    }
   }
 
   function openMenu() {
@@ -71,8 +109,10 @@ export function initMenu() {
       scale: window.visualViewport ? window.visualViewport.scale : 1,
     };
 
+    /* 1. Запоминаем позицию и блокируем прокрутку, сохраняя её */
     lockScroll();
 
+    /* 2. Показываем панель */
     panel.removeAttribute('inert');
     panel.classList.add('is-active');
     backdrop.classList.add('is-active');
@@ -85,14 +125,16 @@ export function initMenu() {
     setContentInert(true);
     panel.scrollTop = 0;
 
-    // Фокус — на первый пункт меню (своей кнопки закрытия в панели нет)
-    const focusables = getFocusable();
-    if (focusables.length) {
-      focusables[0].focus({ preventScroll: true });
-    } else {
-      panel.setAttribute('tabindex', '-1');
-      panel.focus({ preventScroll: true });
-    }
+    /* 3. Фокус — в следующем кадре, чтобы не сбить позицию прокрутки */
+    requestAnimationFrame(() => {
+      const focusables = getFocusable();
+      if (focusables.length) {
+        focusables[0].focus({ preventScroll: true });
+      } else {
+        panel.setAttribute('tabindex', '-1');
+        panel.focus({ preventScroll: true });
+      }
+    });
   }
 
   function closeMenu({ restoreFocus = true } = {}) {
@@ -112,7 +154,9 @@ export function initMenu() {
     unlockScroll();
 
     const target = lastFocused && document.contains(lastFocused) ? lastFocused : burgerBtn;
-    if (restoreFocus) target.focus({ preventScroll: true });
+    if (restoreFocus) {
+      target.focus({ preventScroll: true });
+    }
     lastFocused = null;
   }
 
@@ -143,12 +187,16 @@ export function initMenu() {
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
     const active = document.activeElement;
-
-    /* Tab замыкается внутри панели + бургера-крестика в шапке:
-       назад с первого пункта → крестик, вперёд с крестика → первый пункт. */
     const onBurger = active === burgerBtn;
 
-    if (e.shiftKey && (active === first || onBurger || !panel.contains(active))) {
+    /* Фокус вне панели и не на бургере — возвращаем внутрь */
+    if (!panel.contains(active) && !onBurger) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+      return;
+    }
+
+    if (e.shiftKey && (active === first || onBurger)) {
       e.preventDefault();
       last.focus();
     } else if (!e.shiftKey && active === last) {
@@ -190,16 +238,13 @@ export function initMenu() {
     { passive: true },
   );
 
-  window.addEventListener(
-    'orientationchange',
-    () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(handleViewportChange, 250);
-    },
-    { passive: true },
-  );
+  window.addEventListener('orientationchange', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(handleViewportChange, 250);
+  });
 
-  // Смена зума браузера — тоже новое разрешение
+  /* Смена зума — тоже новое разрешение.
+     Реагируем только на scale: высота меняется и от адресной строки iOS. */
   if (window.visualViewport) {
     let vvTimer = 0;
     window.visualViewport.addEventListener(

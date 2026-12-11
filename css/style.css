@@ -1,7 +1,8 @@
 /* ==========================================================================
    STYLE — единая точка подключения стилей.
-   Порядок: шрифты → токены → сброс → глобальные → компоненты.
    ВАЖНО: все @import идут строго до любых правил CSS.
+   В прод-сборке эти файлы лучше собрать в один бандл
+   (иначе цепочка @import = водопад блокирующих запросов).
    ========================================================================== */
 
 @import url('fonts.css'); /* 0. шрифты */
@@ -10,9 +11,4 @@
 @import url('global.css'); /* 3. глобальные */
 @import url('components/header.css');
 @import url('components/hero.css');
-@import './components/services.css';
-
-/* 4. компоненты  */
-
-/* @import url('components/hero.css'); */
-/* @import url('components/footer.css'); */
+@import url('components/services.css');

@@ -76,8 +76,19 @@ h3 {
 
 /* --- Доступность: фокус --- */
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-primary-light);
   outline-offset: 2px;
+}
+
+/* На тёмных и зелёных поверхностях синий outline не виден — белый */
+.hero :focus-visible,
+.header :focus-visible,
+.header__panel :focus-visible,
+.services__cta-btn:focus-visible,
+.hero__btn--primary:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.45);
 }
 
 /* Ссылки внутри текста остаются различимыми */

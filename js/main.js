@@ -15,7 +15,7 @@ function initHeader() {
   let frame = 0;
 
   /* Шапка position: fixed — её высота не зависит от прокрутки.
-     Меряем по событию и пишем в --header-h: от него считаются отступ body,
+     Меряем и пишем в --header-h: от него считаются отступ body,
      верх меню и scroll-padding-top. */
   function syncHeaderHeight() {
     frame = 0;
