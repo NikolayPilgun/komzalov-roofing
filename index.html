@@ -1303,6 +1303,676 @@
           </div>
         </div>
       </section>
+      <!-- ===== Technology ===== -->
+      <section class="section technology" id="technology" aria-labelledby="technology-title">
+        <div class="container">
+          <header class="technology__head">
+            <p class="technology__eyebrow">Технологии</p>
+            <h2 class="technology__title" id="technology-title">
+              Почему наша крыша не потечёт через два года
+            </h2>
+            <p class="technology__subtitle">
+              Каждая крыша — это не покрытие, а конструкция из семи слоёв, где каждый держит свою
+              функцию. Если убрать любой — вода и пар найдут дорогу.
+            </p>
+          </header>
+
+          <div class="technology__layout">
+            <!-- ------------------- СХЕМА ------------------- -->
+            <div class="technology__scheme">
+              <svg viewBox="0 0 660 460" role="img" aria-labelledby="cake-title cake-desc">
+                <title id="cake-title">
+                  Кровельный пирог в разрезе: слои от финишного покрытия до внутренней обшивки
+                </title>
+                <desc id="cake-desc">
+                  Сверху вниз: покрытие, обрешётка, контробрешётка с вентиляционным зазором,
+                  гидробарьер, утеплитель, пароизоляция, стропильная нога и внутренняя обшивка.
+                  Слева — реальная пропорция слоёв, справа — название и толщина.
+                </desc>
+
+                <defs>
+                  <linearGradient id="grad-metal" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#93a4b3" />
+                    <stop offset="0.5" stop-color="#b9c7d3" />
+                    <stop offset="1" stop-color="#93a4b3" />
+                  </linearGradient>
+                  <linearGradient id="grad-wood" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#9a7a52" />
+                    <stop offset="1" stop-color="#7b5f3e" />
+                  </linearGradient>
+                  <linearGradient id="grad-insul" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#f2c94c" />
+                    <stop offset="1" stop-color="#e0b02f" />
+                  </linearGradient>
+                  <pattern id="pattern-insul" width="24" height="16" patternUnits="userSpaceOnUse">
+                    <path
+                      d="M0 8 Q6 2 12 8 T24 8"
+                      fill="none"
+                      stroke="#c99a1f"
+                      stroke-width="1.4"
+                      opacity="0.65"
+                    />
+                  </pattern>
+                </defs>
+
+                <!-- ==================================================================
+       ГЕОМЕТРИЯ: восемь полос по 40px + 4px зазор = 352px
+       Центр каждой полосы — точка выноски, шаг ровно 44px.
+       Главная полоса (x=20..300) — для читаемости подписей.
+       Тонкая полоса (x=310..336) — реальная толщина слоя.
+       ================================================================== -->
+
+                <!-- 1. Покрытие  y=20..60  центр 40 -->
+                <g>
+                  <rect x="20" y="20" width="280" height="40" rx="2" fill="url(#grad-metal)" />
+                  <path
+                    d="M60 20v40M100 20v40M140 20v40M180 20v40M220 20v40M260 20v40"
+                    stroke="#6c7f8f"
+                    stroke-width="1"
+                    opacity="0.5"
+                  />
+                  <rect x="310" y="20" width="26" height="40" rx="1" fill="url(#grad-metal)" />
+                  <path d="M310 40h26" stroke="#6c7f8f" stroke-width="0.8" opacity="0.5" />
+                  <line
+                    x1="340"
+                    y1="40"
+                    x2="368"
+                    y2="40"
+                    stroke="rgba(255,255,255,0.2)"
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                  />
+                  <text
+                    x="376"
+                    y="36"
+                    font-family="var(--font-base)"
+                    font-size="13"
+                    font-weight="600"
+                    fill="#ffffff"
+                  >
+                    Покрытие
+                  </text>
+                  <text
+                    x="376"
+                    y="52"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    fill="rgba(255,255,255,0.62)"
+                  >
+                    фальц 0,5 мм
+                  </text>
+                </g>
+
+                <!-- 2. Обрешётка  y=64..104  центр 84 -->
+                <g>
+                  <rect x="20" y="64" width="280" height="40" rx="2" fill="url(#grad-wood)" />
+                  <g stroke="#5e4630" stroke-width="0.8" opacity="0.45">
+                    <line x1="70" y1="64" x2="70" y2="104" />
+                    <line x1="120" y1="64" x2="120" y2="104" />
+                    <line x1="170" y1="64" x2="170" y2="104" />
+                    <line x1="220" y1="64" x2="220" y2="104" />
+                    <line x1="270" y1="64" x2="270" y2="104" />
+                  </g>
+                  <rect x="310" y="64" width="26" height="40" rx="1" fill="url(#grad-wood)" />
+                  <line
+                    x1="340"
+                    y1="84"
+                    x2="368"
+                    y2="84"
+                    stroke="rgba(255,255,255,0.2)"
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                  />
+                  <text
+                    x="376"
+                    y="80"
+                    font-family="var(--font-base)"
+                    font-size="13"
+                    font-weight="600"
+                    fill="#ffffff"
+                  >
+                    Обрешётка
+                  </text>
+                  <text
+                    x="376"
+                    y="96"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    fill="rgba(255,255,255,0.62)"
+                  >
+                    брус 25×100
+                  </text>
+                </g>
+
+                <!-- 3. Контробрешётка / зазор  y=108..148  центр 128 -->
+                <g>
+                  <rect
+                    x="20"
+                    y="108"
+                    width="280"
+                    height="40"
+                    rx="2"
+                    fill="#1e2d3a"
+                    stroke="#2b6ba5"
+                    stroke-width="1"
+                    stroke-dasharray="4 3"
+                  />
+                  <text
+                    x="160"
+                    y="132"
+                    text-anchor="middle"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    font-weight="600"
+                    fill="#7cb3e3"
+                  >
+                    вентиляционный зазор
+                  </text>
+                  <g stroke="#7cb3e3" stroke-width="1.2" fill="none" opacity="0.7">
+                    <path d="M40 128h16M51 124l5 4-5 4" />
+                    <path d="M248 128h16M259 124l5 4-5 4" />
+                  </g>
+                  <rect
+                    x="310"
+                    y="108"
+                    width="26"
+                    height="40"
+                    rx="1"
+                    fill="#1e2d3a"
+                    stroke="#2b6ba5"
+                    stroke-width="1"
+                    stroke-dasharray="3 2"
+                  />
+                  <line
+                    x1="340"
+                    y1="128"
+                    x2="368"
+                    y2="128"
+                    stroke="rgba(255,255,255,0.2)"
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                  />
+                  <text
+                    x="376"
+                    y="124"
+                    font-family="var(--font-base)"
+                    font-size="13"
+                    font-weight="600"
+                    fill="#ffffff"
+                  >
+                    Контробрешётка
+                  </text>
+                  <text
+                    x="376"
+                    y="140"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    fill="rgba(255,255,255,0.62)"
+                  >
+                    50×50 + зазор
+                  </text>
+                </g>
+
+                <!-- 4. Гидробарьер  y=152..192  центр 172 -->
+                <g>
+                  <rect x="20" y="152" width="280" height="40" rx="2" fill="#1b3f5e" />
+                  <path
+                    d="M20 172h280"
+                    stroke="#5b8ec4"
+                    stroke-width="1.4"
+                    stroke-dasharray="6 4"
+                  />
+                  <rect x="310" y="152" width="26" height="40" rx="1" fill="#1b3f5e" />
+                  <path
+                    d="M310 172h26"
+                    stroke="#5b8ec4"
+                    stroke-width="1.2"
+                    stroke-dasharray="5 3"
+                  />
+                  <line
+                    x1="340"
+                    y1="172"
+                    x2="368"
+                    y2="172"
+                    stroke="rgba(255,255,255,0.2)"
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                  />
+                  <text
+                    x="376"
+                    y="168"
+                    font-family="var(--font-base)"
+                    font-size="13"
+                    font-weight="600"
+                    fill="#ffffff"
+                  >
+                    Гидробарьер
+                  </text>
+                  <text
+                    x="376"
+                    y="184"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    fill="rgba(255,255,255,0.62)"
+                  >
+                    мембрана
+                  </text>
+                </g>
+
+                <!-- 5. Утеплитель  y=196..236  центр 216 -->
+                <g>
+                  <rect x="20" y="196" width="280" height="40" rx="2" fill="url(#grad-insul)" />
+                  <rect x="20" y="196" width="280" height="40" rx="2" fill="url(#pattern-insul)" />
+                  <g stroke="#c99a1f" stroke-width="1" opacity="0.45">
+                    <line x1="60" y1="196" x2="60" y2="236" />
+                    <line x1="110" y1="196" x2="110" y2="236" />
+                    <line x1="160" y1="196" x2="160" y2="236" />
+                    <line x1="210" y1="196" x2="210" y2="236" />
+                    <line x1="260" y1="196" x2="260" y2="236" />
+                  </g>
+                  <rect x="310" y="196" width="26" height="40" rx="1" fill="url(#grad-insul)" />
+                  <rect x="310" y="196" width="26" height="40" rx="1" fill="url(#pattern-insul)" />
+                  <line
+                    x1="340"
+                    y1="216"
+                    x2="368"
+                    y2="216"
+                    stroke="rgba(255,255,255,0.2)"
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                  />
+                  <text
+                    x="376"
+                    y="212"
+                    font-family="var(--font-base)"
+                    font-size="13"
+                    font-weight="600"
+                    fill="#ffffff"
+                  >
+                    Утеплитель
+                  </text>
+                  <text
+                    x="376"
+                    y="228"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    fill="rgba(255,255,255,0.62)"
+                  >
+                    минвата 200 мм
+                  </text>
+                </g>
+
+                <!-- 6. Пароизоляция  y=240..280  центр 260 -->
+                <g>
+                  <rect x="20" y="240" width="280" height="40" rx="2" fill="#274b6d" />
+                  <path
+                    d="M20 260h280"
+                    stroke="#8fb8dd"
+                    stroke-width="1.2"
+                    stroke-dasharray="3 3"
+                  />
+                  <rect x="310" y="240" width="26" height="40" rx="1" fill="#274b6d" />
+                  <path d="M310 260h26" stroke="#8fb8dd" stroke-width="1" stroke-dasharray="3 3" />
+                  <line
+                    x1="340"
+                    y1="260"
+                    x2="368"
+                    y2="260"
+                    stroke="rgba(255,255,255,0.2)"
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                  />
+                  <text
+                    x="376"
+                    y="256"
+                    font-family="var(--font-base)"
+                    font-size="13"
+                    font-weight="600"
+                    fill="#ffffff"
+                  >
+                    Пароизоляция
+                  </text>
+                  <text
+                    x="376"
+                    y="272"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    fill="rgba(255,255,255,0.62)"
+                  >
+                    плёнка
+                  </text>
+                </g>
+
+                <!-- 7. Стропильная нога  y=284..324  центр 304 -->
+                <g>
+                  <rect x="20" y="284" width="280" height="40" rx="2" fill="url(#grad-wood)" />
+                  <g stroke="#5e4630" stroke-width="0.8" opacity="0.4">
+                    <line x1="90" y1="284" x2="80" y2="324" />
+                    <line x1="180" y1="284" x2="170" y2="324" />
+                    <line x1="270" y1="284" x2="260" y2="324" />
+                  </g>
+                  <rect x="310" y="284" width="26" height="40" rx="1" fill="url(#grad-wood)" />
+                  <line
+                    x1="340"
+                    y1="304"
+                    x2="368"
+                    y2="304"
+                    stroke="rgba(255,255,255,0.2)"
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                  />
+                  <text
+                    x="376"
+                    y="300"
+                    font-family="var(--font-base)"
+                    font-size="13"
+                    font-weight="600"
+                    fill="#ffffff"
+                  >
+                    Стропильная нога
+                  </text>
+                  <text
+                    x="376"
+                    y="316"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    fill="rgba(255,255,255,0.62)"
+                  >
+                    брус 50×200
+                  </text>
+                </g>
+
+                <!-- 8. Обшивка  y=328..368  центр 348 -->
+                <g>
+                  <rect x="20" y="328" width="280" height="40" rx="2" fill="#e8e2d5" />
+                  <line
+                    x1="20"
+                    y1="348"
+                    x2="300"
+                    y2="348"
+                    stroke="#b9ae99"
+                    stroke-width="0.8"
+                    stroke-dasharray="18 4"
+                  />
+                  <rect x="310" y="328" width="26" height="40" rx="1" fill="#e8e2d5" />
+                  <line
+                    x1="340"
+                    y1="348"
+                    x2="368"
+                    y2="348"
+                    stroke="rgba(255,255,255,0.2)"
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                  />
+                  <text
+                    x="376"
+                    y="344"
+                    font-family="var(--font-base)"
+                    font-size="13"
+                    font-weight="600"
+                    fill="#ffffff"
+                  >
+                    Обшивка
+                  </text>
+                  <text
+                    x="376"
+                    y="360"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    fill="rgba(255,255,255,0.62)"
+                  >
+                    ГКЛ / вагонка
+                  </text>
+                </g>
+
+                <!-- Шапки колонок -->
+                <text
+                  x="20"
+                  y="12"
+                  font-family="var(--font-base)"
+                  font-size="9"
+                  font-weight="700"
+                  fill="rgba(255,255,255,0.4)"
+                  letter-spacing="0.08em"
+                >
+                  СЛОЙ
+                </text>
+                <text
+                  x="310"
+                  y="12"
+                  font-family="var(--font-base)"
+                  font-size="9"
+                  font-weight="700"
+                  fill="rgba(255,255,255,0.4)"
+                  letter-spacing="0.08em"
+                >
+                  ТОЛЩ.
+                </text>
+
+                <!-- Ориентация улица / дом -->
+                <g>
+                  <text
+                    x="20"
+                    y="400"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    font-weight="600"
+                    fill="#7cb3e3"
+                  >
+                    ↑ улица / холод
+                  </text>
+                  <text
+                    x="20"
+                    y="418"
+                    font-family="var(--font-base)"
+                    font-size="11"
+                    font-weight="600"
+                    fill="#14cba0"
+                  >
+                    ↓ дом / тепло и пар
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- ------------------- ЛЕГЕНДА ------------------- -->
+            <div class="technology__legend">
+              <div class="layer-item" style="--layer-color: #b9c7d3">
+                <span class="layer-item__swatch" aria-hidden="true"></span>
+                <div class="layer-item__body">
+                  <div class="layer-item__top">
+                    <span class="layer-item__name">Финишное покрытие</span>
+                    <span class="layer-item__thickness">0,5 мм</span>
+                  </div>
+                  <p class="layer-item__text">
+                    Фальц или металлочерепица. Принимает на себя дождь, снег и град — остальные слои
+                    защищают не от воды снаружи, а от её последствий.
+                  </p>
+                </div>
+              </div>
+
+              <div class="layer-item" style="--layer-color: #9a7a52">
+                <span class="layer-item__swatch" aria-hidden="true"></span>
+                <div class="layer-item__body">
+                  <div class="layer-item__top">
+                    <span class="layer-item__name">Обрешётка</span>
+                    <span class="layer-item__thickness">25×100 мм</span>
+                  </div>
+                  <p class="layer-item__text">
+                    Несёт покрытие и распределяет нагрузку от снега на стропила. Несущая — значит с
+                    расчётом шага, а не «как получилось».
+                  </p>
+                </div>
+              </div>
+
+              <div class="layer-item" style="--layer-color: #2b6ba5">
+                <span class="layer-item__swatch" aria-hidden="true"></span>
+                <div class="layer-item__body">
+                  <div class="layer-item__top">
+                    <span class="layer-item__name">Контробрешётка и зазор</span>
+                    <span class="layer-item__thickness">40–50 мм</span>
+                  </div>
+                  <p class="layer-item__text">
+                    Выводит пар из утеплителя наружу. Без зазора конденсат под покрытием замерзает,
+                    а летом гниёт дерево. Самый часто пропускаемый слой.
+                  </p>
+                </div>
+              </div>
+
+              <div class="layer-item" style="--layer-color: #5b8ec4">
+                <span class="layer-item__swatch" aria-hidden="true"></span>
+                <div class="layer-item__body">
+                  <div class="layer-item__top">
+                    <span class="layer-item__name">Гидробарьер</span>
+                    <span class="layer-item__thickness">мембрана</span>
+                  </div>
+                  <p class="layer-item__text">
+                    Пропускает пар наружу, но не пускает воду из конденсата внутрь. Обычная плёнка с
+                    этим не справится — нужна дышащая мембрана.
+                  </p>
+                </div>
+              </div>
+
+              <div class="layer-item" style="--layer-color: #f2c94c">
+                <span class="layer-item__swatch" aria-hidden="true"></span>
+                <div class="layer-item__body">
+                  <div class="layer-item__top">
+                    <span class="layer-item__name">Утеплитель</span>
+                    <span class="layer-item__thickness">200 мм</span>
+                  </div>
+                  <p class="layer-item__text">
+                    Держит тепло в доме и не пускает жар летом. Толщина — из расчёта для вашего
+                    региона, а не «сколько влезло между стропилами».
+                  </p>
+                </div>
+              </div>
+
+              <div class="layer-item" style="--layer-color: #8fb8dd">
+                <span class="layer-item__swatch" aria-hidden="true"></span>
+                <div class="layer-item__body">
+                  <div class="layer-item__top">
+                    <span class="layer-item__name">Пароизоляция</span>
+                    <span class="layer-item__thickness">плёнка</span>
+                  </div>
+                  <p class="layer-item__text">
+                    Не пускает влажный воздух из дома в утеплитель. Ставится изнутри с проклейкой
+                    стыков — иначе весь пирог намокнет изнутри.
+                  </p>
+                </div>
+              </div>
+
+              <div class="layer-item" style="--layer-color: #a07f56">
+                <span class="layer-item__swatch" aria-hidden="true"></span>
+                <div class="layer-item__body">
+                  <div class="layer-item__top">
+                    <span class="layer-item__name">Стропильная нога</span>
+                    <span class="layer-item__thickness">50×200 мм</span>
+                  </div>
+                  <p class="layer-item__text">
+                    Несущий каркас, на котором держится всё остальное. Считаем шаг и сечение по
+                    снеговой и ветровой нагрузке региона.
+                  </p>
+                </div>
+              </div>
+
+              <div class="layer-item" style="--layer-color: #e8e2d5">
+                <span class="layer-item__swatch" aria-hidden="true"></span>
+                <div class="layer-item__body">
+                  <div class="layer-item__top">
+                    <span class="layer-item__name">Внутренняя обшивка</span>
+                    <span class="layer-item__thickness">ГКЛ / вагонка</span>
+                  </div>
+                  <p class="layer-item__text">
+                    Финальный вид изнутри. Монтируется с зазором для вентиляции подшивки, чтобы
+                    мансарда дышала.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ------------------- УЗЛЫ ------------------- -->
+          <div class="technology__nodes">
+            <article class="node-card">
+              <span class="node-card__icon" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v18M12 3l-4 4M12 3l4 4" />
+                  <path d="M4 21h16" />
+                </svg>
+              </span>
+              <h3 class="node-card__title">Ендова</h3>
+              <p class="node-card__text">
+                Место, где сходится вода с двух скатов. Самый нагруженный узел — делаем два слоя
+                металла и усиленную гидроизоляцию под ним.
+              </p>
+            </article>
+
+            <article class="node-card">
+              <span class="node-card__icon" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="9" y="3" width="6" height="18" rx="1" />
+                  <path d="M3 8h6M15 8h6M3 16h6M15 16h6" />
+                </svg>
+              </span>
+              <h3 class="node-card__title">Примыкание к трубе</h3>
+              <p class="node-card__text">
+                Труба и крыша двигаются по-разному. Делаем гибкий шов через специальную планку —
+                жестянка «в нахлёст» протечёт за один сезон.
+              </p>
+            </article>
+
+            <article class="node-card">
+              <span class="node-card__icon" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 20L12 4l9 16" />
+                  <path d="M7 20h10" />
+                  <circle cx="12" cy="4" r="1.2" />
+                </svg>
+              </span>
+              <h3 class="node-card__title">Карниз и конёк</h3>
+              <p class="node-card__text">
+                Здесь заходит воздух в вентиляционный зазор и выходит пар. Если закрыть — пирог
+                превращается в парник. Делаем вентилируемые карниз и конёк.
+              </p>
+            </article>
+          </div>
+
+          <div class="technology__footer">
+            <p class="technology__footer-text">
+              <strong>Не пропускаем ни одного слоя.</strong>
+              В смете каждый пункт указан отдельной строкой — вы видите, за что платите, и можете
+              проверить работу по фото на каждом этапе.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
