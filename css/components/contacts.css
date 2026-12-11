@@ -1,0 +1,458 @@
+/* ==========================================================================
+   CONTACTS — контакты и форма заявки
+   Заглушки помечены [ТЕЛЕФОН], [АДРЕС] — заменить перед запуском.
+   ========================================================================== */
+
+.contacts {
+  background-color: var(--color-bg-alt);
+}
+
+.contacts__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.contacts__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.contacts__eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  flex: 0 0 24px;
+  border-radius: 2px;
+  background-color: currentColor;
+}
+
+.contacts__title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.contacts__subtitle {
+  max-width: 62ch;
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   МАКЕТ: контакты слева, форма справа
+   -------------------------------------------------------------------------- */
+
+.contacts__layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ------------------------- ЛЕВАЯ КОЛОНКА ------------------------- */
+
+.contacts__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Крупный телефон */
+.contacts__phone-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+}
+
+.contacts__phone-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-on-dark);
+}
+
+.contacts__phone {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text-inverse);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--transition);
+  word-break: break-word;
+}
+
+.contacts__phone:hover {
+  color: var(--color-accent-on-dark);
+}
+
+.contacts__phone-note {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-text-inverse-muted);
+}
+
+/* Список контактов */
+.contacts__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-border);
+}
+
+.contacts__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--color-bg);
+}
+
+.contacts__item-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-alt);
+  color: var(--color-primary);
+}
+
+.contacts__item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contacts__item-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.contacts__item-value {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+a.contacts__item-value {
+  transition: color var(--transition);
+}
+
+a.contacts__item-value:hover {
+  color: var(--color-accent);
+}
+
+.contacts__item-hint {
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Маркер заглушки — визуально заметная метка */
+.placeholder-mark {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 3px;
+  background-color: #fff3cd;
+  color: #8a6d1f;
+  font-size: 0.92em;
+  font-weight: var(--fw-semibold);
+  font-family: var(--font-base);
+}
+
+/* Мессенджеры */
+.contacts__messengers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.contacts__messenger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.contacts__messenger:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.contacts__messenger svg {
+  flex: 0 0 auto;
+}
+
+/* ------------------------- ФОРМА ------------------------- */
+
+.contacts__form-wrap {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.contacts__form-title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.contacts__form-subtitle {
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.contacts__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+/* Поле */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form-field__label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.form-field__label-req {
+  color: var(--color-error);
+}
+
+.form-field__input,
+.form-field__textarea {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  font-family: var(--font-base);
+  font-size: var(--fs-base);
+  color: var(--color-text);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.form-field__input::placeholder,
+.form-field__textarea::placeholder {
+  color: #9aa5ae;
+}
+
+.form-field__input:hover,
+.form-field__textarea:hover {
+  border-color: #c3ccd4;
+}
+
+.form-field__input:focus,
+.form-field__textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(24, 78, 42, 0.12);
+}
+
+.form-field__textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-field__hint {
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Две колонки в форме на планшете и выше */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* Согласие */
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.form-consent input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.form-consent a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* Кнопка отправки */
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 54px;
+  padding: var(--space-3) var(--space-5);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-family: var(--font-base);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.form-submit:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.form-submit:active {
+  transform: translateY(1px);
+}
+
+.form-submit svg {
+  flex: 0 0 auto;
+  transition: transform var(--transition);
+}
+
+.form-submit:hover svg {
+  transform: translateX(3px);
+}
+
+/* Предупреждение о заглушке */
+.form-stub-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid #d9a521;
+  background-color: #fff9e6;
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: #7a6017;
+}
+
+.form-stub-note svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #d9a521;
+}
+
+/* ==========================================================================
+   ПЛАНШЕТ
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Поле, которое занимает всю строку */
+  .form-field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================================
+   ДЕСКТОП
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .contacts__head {
+    margin-bottom: var(--space-6);
+  }
+
+  .contacts__title {
+    font-size: var(--fs-3xl);
+  }
+
+  .contacts__subtitle {
+    font-size: var(--fs-md);
+  }
+
+  .contacts__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .contacts__phone {
+    font-size: var(--fs-3xl);
+  }
+
+  .contacts__phone-block,
+  .contacts__form-wrap {
+    padding: var(--space-6);
+  }
+
+  .contacts__item {
+    padding: var(--space-4) var(--space-5);
+  }
+}
