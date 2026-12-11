@@ -1,0 +1,313 @@
+/* ==========================================================================
+   SERVICES — секция «Услуги»
+   Mobile First: 1 колонка → 2 на планшете → 3 на десктопе
+   ========================================================================== */
+
+.services {
+  position: relative;
+  background-color: var(--color-bg);
+}
+
+.services__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.services__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.services__eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  flex: 0 0 24px;
+  border-radius: 2px;
+  background-color: currentColor;
+}
+
+.services__title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.services__subtitle {
+  max-width: 62ch;
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   СЕТКА
+   -------------------------------------------------------------------------- */
+
+.services__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   КАРТОЧКА
+   -------------------------------------------------------------------------- */
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+/* Верхняя изумрудная линия — появляется при наведении */
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: var(--space-5);
+  right: var(--space-5);
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+.service-card:hover {
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Иконка */
+.service-card__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-alt);
+  color: var(--color-primary);
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.service-card:hover .service-card__icon {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.service-card__title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.service-card__text {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Список подтипов внутри карточки */
+.service-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.service-card__tag {
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-alt);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* Ссылка «Подробнее» */
+.service-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-accent);
+  transition: gap var(--transition);
+}
+
+.service-card__link:hover {
+  gap: var(--space-2);
+}
+
+.service-card__link svg {
+  flex: 0 0 auto;
+  transition: transform var(--transition);
+}
+
+/* --------------------------------------------------------------------------
+   НИЖНИЙ БЛОК С ПРИЗЫВОМ
+   -------------------------------------------------------------------------- */
+
+.services__cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+}
+
+.services__cta-text {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.services__cta-note {
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-muted);
+}
+
+.services__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.services__cta-btn:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 8px 24px rgba(24, 78, 42, 0.28);
+}
+
+.services__cta-btn:active {
+  transform: translateY(1px);
+}
+
+.services__cta-btn svg {
+  flex: 0 0 auto;
+  transition: transform var(--transition);
+}
+
+.services__cta-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   ПЛАНШЕТ — 2 колонки
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  .services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .services__cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .services__cta-btn {
+    width: auto;
+    min-width: 260px;
+    flex: 0 0 auto;
+  }
+}
+
+/* ==========================================================================
+   ДЕСКТОП — 3 колонки
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .services__head {
+    margin-bottom: var(--space-8);
+  }
+
+  .services__title {
+    font-size: var(--fs-3xl);
+  }
+
+  .services__subtitle {
+    font-size: var(--fs-md);
+  }
+
+  .services__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .service-card {
+    padding: var(--space-6);
+  }
+
+  .service-card__title {
+    font-size: var(--fs-lg);
+  }
+
+  .service-card__text {
+    font-size: var(--fs-base);
+  }
+
+  .services__cta {
+    margin-top: var(--space-8);
+    padding: var(--space-6) var(--space-8);
+  }
+
+  .services__cta-text {
+    font-size: var(--fs-lg);
+  }
+}
