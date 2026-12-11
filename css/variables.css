@@ -18,6 +18,7 @@
   --color-text-muted: #5b6670;
   --color-text-inverse: #ffffff;
   --color-border: #e2e6ea;
+  --color-text-inverse-muted: rgba(255, 255, 255, 0.74);
 
   /* --- Состояния --- */
   --color-error: #d93025;

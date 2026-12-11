@@ -1,0 +1,359 @@
+/* ==========================================================================
+   HERO — первая секция
+   Mobile First: фото сверху, текст под ним.
+   Десктоп (от 1024px): текст слева, фото справа.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  padding-block: var(--space-5) var(--space-8);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+  overflow: hidden;
+}
+
+/* Тёплое свечение изумрудным — перекликается с кнопкой и смягчает тёмный фон */
+.hero::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -35%;
+  width: 140%;
+  height: 75%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(30, 142, 62, 0.22) 0%,
+    rgba(30, 142, 62, 0) 68%
+  );
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* --------------------------------------------------------------------------
+   МЕДИА
+   -------------------------------------------------------------------------- */
+
+.hero__media {
+  order: -1; /* на мобильном фото первое */
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 62vh;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-dark);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+/* Вуаль снизу, чтобы кадр мягко уходил в фон секции */
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16, 26, 36, 0.5) 0%, rgba(16, 26, 36, 0) 42%);
+  pointer-events: none;
+}
+
+.hero__badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background-color: rgba(16, 26, 36, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  color: var(--color-text-inverse);
+  white-space: nowrap;
+}
+
+.hero__badge-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  box-shadow: 0 0 0 3px rgba(30, 142, 62, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   ТЕКСТОВАЯ КОЛОНКА
+   -------------------------------------------------------------------------- */
+
+.hero__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
+}
+
+.hero__eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  flex: 0 0 24px;
+  border-radius: 2px;
+  background-color: currentColor;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-text-inverse);
+}
+
+/* Акцент — только на смысловом ядре заголовка */
+.hero__title-accent {
+  color: var(--color-primary-light);
+}
+
+.hero__lead {
+  max-width: 48ch;
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--color-text-inverse-muted);
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   КНОПКИ
+   -------------------------------------------------------------------------- */
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.hero__btn svg {
+  flex: 0 0 auto;
+  transition: transform var(--transition);
+}
+
+/* Главная кнопка — изумрудная (--color-accent) */
+.hero__btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+  box-shadow: 0 8px 24px rgba(24, 78, 42, 0.35);
+}
+
+.hero__btn--primary:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 10px 30px rgba(24, 78, 42, 0.45);
+}
+
+.hero__btn--primary:hover svg {
+  transform: translateX(3px);
+}
+
+.hero__btn--primary:active {
+  transform: translateY(1px);
+}
+
+/* Второстепенная — телефон, прозрачная с обводкой */
+.hero__btn--ghost {
+  background-color: transparent;
+  color: var(--color-text-inverse);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero__btn--ghost:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+/* --------------------------------------------------------------------------
+   МИНИ-ПРЕИМУЩЕСТВА
+   -------------------------------------------------------------------------- */
+
+.hero__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  width: 100%;
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero__feature {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hero__feature svg {
+  flex: 0 0 auto;
+  color: var(--color-success);
+}
+
+/* ==========================================================================
+   ПЛАНШЕТ — фото горизонтальным кадром, кнопки в строку
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: var(--space-6) var(--space-10);
+  }
+
+  .hero__inner {
+    gap: var(--space-6);
+  }
+
+  .hero__media {
+    aspect-ratio: 16 / 10;
+    max-height: none;
+  }
+
+  .hero__image {
+    object-position: center 38%;
+  }
+
+  .hero__title {
+    font-size: var(--fs-3xl);
+  }
+
+  .hero__lead {
+    font-size: var(--fs-md);
+  }
+
+  .hero__actions {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+  }
+
+  .hero__btn {
+    width: auto;
+    min-width: 240px;
+  }
+}
+
+/* ==========================================================================
+   ДЕСКТОП — две колонки: текст слева, фото справа
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: var(--space-10) var(--space-12);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: var(--space-10);
+  }
+
+  .hero__media {
+    order: 0; /* фото уходит вправо */
+    aspect-ratio: 3 / 4; /* под вертикальный кадр */
+    max-height: 640px;
+    align-self: stretch;
+  }
+
+  .hero__image {
+    object-position: center 28%;
+  }
+
+  .hero__body {
+    gap: var(--space-4);
+  }
+
+  .hero__title {
+    font-size: var(--fs-4xl);
+  }
+
+  .hero__lead {
+    font-size: var(--fs-base);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero__inner {
+    gap: var(--space-12);
+  }
+
+  .hero__media {
+    max-height: 700px;
+  }
+}
+
+/* Высокие узкие экраны (планшет вертикально): фото не должно съесть весь экран */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .hero__media {
+    aspect-ratio: 4 / 3;
+    max-height: 52vh;
+  }
+}
+
+/* Низкие экраны: убираем лишний воздух */
+@media (max-height: 640px) and (min-width: 1024px) {
+  .hero {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .hero__media {
+    max-height: 78vh;
+  }
+}

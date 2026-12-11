@@ -9,6 +9,7 @@
 @import url('reset.css'); /* 2. сброс */
 @import url('global.css'); /* 3. глобальные */
 @import url('components/header.css');
+@import url('components/hero.css');
 
 /* 4. компоненты  */
 
