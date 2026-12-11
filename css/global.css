@@ -12,6 +12,7 @@ body {
   font-weight: var(--fw-regular);
   color: var(--color-text);
   background-color: var(--color-bg);
+  height: 9999px;
 }
 
 h1,

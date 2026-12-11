@@ -3,32 +3,40 @@
 import { initMenu } from './modules/menu.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  initMenu();
   initHeader();
+  initMenu();
 });
 
 function initHeader() {
   const header = document.getElementById('header');
   if (!header) return;
 
-  /* --- Высота шапки в CSS-переменную --header-h --- */
   const root = document.documentElement;
+  let frame = 0;
 
+  /* Шапка position: fixed — её высота не зависит от прокрутки.
+     Меряем по событию и пишем в --header-h: от него считаются отступ body,
+     верх меню и scroll-padding-top. */
   function syncHeaderHeight() {
+    frame = 0;
     root.style.setProperty('--header-h', `${header.offsetHeight}px`);
+  }
+
+  function queueSync() {
+    if (frame) return;
+    frame = requestAnimationFrame(syncHeaderHeight);
   }
 
   syncHeaderHeight();
 
+  window.addEventListener('resize', queueSync, { passive: true });
+  window.addEventListener('orientationchange', queueSync);
+
   if ('ResizeObserver' in window) {
-    new ResizeObserver(syncHeaderHeight).observe(header);
-  } else {
-    window.addEventListener('resize', syncHeaderHeight, { passive: true });
+    new ResizeObserver(queueSync).observe(header);
   }
 
-  window.addEventListener('orientationchange', syncHeaderHeight);
-
-  /* --- Тень при прокрутке --- */
+  // Тень при прокрутке
   let scrolled = false;
   window.addEventListener(
     'scroll',

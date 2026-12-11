@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#101a24" />
     <meta name="format-detection" content="telephone=no" />
 
@@ -60,6 +60,8 @@
     <script type="module" src="./js/main.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
     <header class="header" id="header">
       <div class="container header__container">
         <!-- 1. Логотип -->
@@ -115,7 +117,7 @@
           </ul>
         </nav>
 
-        <!-- 3. Телефон + бургер -->
+        <!-- 3. Телефон + бургер (он же крестик закрытия) -->
         <div class="header__actions">
           <!-- TODO: заменить на реальный номер -->
           <a
@@ -162,12 +164,21 @@
     </header>
 
     <!-- ============================================================
-         ПАНЕЛЬ МЕНЮ И ЗАТЕМНЕНИЕ — вне <header>.
-         top задаётся через --header-h (выставляется из JS).
+         ПОДЛОЖКА И ПАНЕЛЬ МЕНЮ — вне <header>.
+         top: var(--header-h) — ровно под фиксированной шапкой.
          ============================================================ -->
-    <div class="header__backdrop" id="headerBackdrop" aria-hidden="true"></div>
+    <div class="header__backdrop" id="headerBackdrop" aria-hidden="true" inert></div>
 
-    <div class="header__panel" id="mobileDrawer" aria-hidden="true">
+    <div
+      class="header__panel"
+      id="mobileDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mobileDrawerTitle"
+      inert
+    >
+      <h2 class="visually-hidden" id="mobileDrawerTitle">Навигационное меню</h2>
+
       <div class="header__panel-nav">
         <ul class="header__panel-list">
           <li><a href="#services" class="header__panel-link">Услуги и цены</a></li>
@@ -185,5 +196,9 @@
         <a href="#pricing" class="header__panel-btn">Вызвать инженера на замер</a>
       </div>
     </div>
+
+    <main id="main">
+      <!-- секции сайта: #hero, #services, #portfolio, #technology, #pricing, #about, #contacts -->
+    </main>
   </body>
 </html>
