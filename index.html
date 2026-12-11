@@ -881,6 +881,428 @@
           </div>
         </div>
       </section>
+      <!-- ===== Process ===== -->
+      <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="container">
+          <header class="portfolio__head">
+            <p class="portfolio__eyebrow">Выполненные объекты</p>
+            <h2 class="portfolio__title" id="portfolio-title">Крыши, которые уже стоят</h2>
+            <p class="portfolio__subtitle">
+              Частные дома, коттеджи, гаражи и небольшие коммерческие объекты. Нажмите на категорию,
+              чтобы отфильтровать.
+            </p>
+          </header>
+
+          <!-- Фильтр: radio + label -->
+          <div class="portfolio__filter" role="group" aria-label="Фильтр объектов по типу кровли">
+            <input
+              class="portfolio__radio"
+              type="radio"
+              name="portfolio-filter"
+              id="filter-all"
+              checked
+            />
+            <label class="portfolio__filter-btn" for="filter-all">Все</label>
+
+            <input
+              class="portfolio__radio"
+              type="radio"
+              name="portfolio-filter"
+              id="filter-pitched"
+            />
+            <label class="portfolio__filter-btn" for="filter-pitched">Скатные</label>
+
+            <input class="portfolio__radio" type="radio" name="portfolio-filter" id="filter-flat" />
+            <label class="portfolio__filter-btn" for="filter-flat">Плоские</label>
+
+            <input
+              class="portfolio__radio"
+              type="radio"
+              name="portfolio-filter"
+              id="filter-repair"
+            />
+            <label class="portfolio__filter-btn" for="filter-repair">Ремонт</label>
+          </div>
+
+          <!-- Сетка: должна идти сразу после radio-инпутов, селектор ~ -->
+          <div class="portfolio__grid">
+            <!-- 1 -->
+            <article class="project-card" data-cat="pitched">
+              <div class="project-card__media">
+                <span class="project-card__badge">Скатная</span>
+                <div class="project-card__placeholder">
+                  <svg
+                    width="44"
+                    height="44"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 11L12 3l10 8" />
+                    <path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
+                    <path d="M9.5 21v-6h5v6" />
+                  </svg>
+                  <span>Фото объекта</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Коттедж с фальцевой кровлей</h3>
+                <p class="project-card__place">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Московская область
+                </p>
+                <dl class="project-card__specs">
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Площадь</dt>
+                    <dd class="project-card__spec-value">240 м²</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Срок</dt>
+                    <dd class="project-card__spec-value">18 дней</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Год</dt>
+                    <dd class="project-card__spec-value">2024</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="project-card" data-cat="repair">
+              <div class="project-card__media">
+                <span class="project-card__badge">Ремонт</span>
+                <div class="project-card__placeholder">
+                  <svg
+                    width="44"
+                    height="44"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.8 2.8 0 0 1-4-4z" />
+                    <path d="M6.5 2.5 9 5a2 2 0 0 1-2 3.5L4.5 6" />
+                  </svg>
+                  <span>Фото объекта</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Замена покрытия после града</h3>
+                <p class="project-card__place">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Калужская область
+                </p>
+                <dl class="project-card__specs">
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Площадь</dt>
+                    <dd class="project-card__spec-value">160 м²</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Срок</dt>
+                    <dd class="project-card__spec-value">9 дней</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Год</dt>
+                    <dd class="project-card__spec-value">2025</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="project-card" data-cat="pitched">
+              <div class="project-card__media">
+                <span class="project-card__badge">Скатная</span>
+                <div class="project-card__placeholder">
+                  <svg
+                    width="44"
+                    height="44"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 11L12 3l10 8" />
+                    <path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
+                    <path d="M9.5 21v-6h5v6" />
+                  </svg>
+                  <span>Фото объекта</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Мансарда с металлочерепицей</h3>
+                <p class="project-card__place">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Тульская область
+                </p>
+                <dl class="project-card__specs">
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Площадь</dt>
+                    <dd class="project-card__spec-value">185 м²</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Срок</dt>
+                    <dd class="project-card__spec-value">14 дней</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Год</dt>
+                    <dd class="project-card__spec-value">2024</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="project-card" data-cat="flat">
+              <div class="project-card__media">
+                <span class="project-card__badge">Плоская</span>
+                <div class="project-card__placeholder">
+                  <svg
+                    width="44"
+                    height="44"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2.5" y="8" width="19" height="8" rx="1.5" />
+                    <path d="M7 8V6M12 8V6M17 8V6" />
+                    <path d="M5 16v3M19 16v3" />
+                  </svg>
+                  <span>Фото объекта</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Наплавляемая кровля склада</h3>
+                <p class="project-card__place">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Ногинск
+                </p>
+                <dl class="project-card__specs">
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Площадь</dt>
+                    <dd class="project-card__spec-value">520 м²</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Срок</dt>
+                    <dd class="project-card__spec-value">22 дня</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Год</dt>
+                    <dd class="project-card__spec-value">2025</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 5 -->
+            <article class="project-card" data-cat="pitched">
+              <div class="project-card__media">
+                <span class="project-card__badge">Скатная</span>
+                <div class="project-card__placeholder">
+                  <svg
+                    width="44"
+                    height="44"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 11L12 3l10 8" />
+                    <path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
+                    <path d="M9.5 21v-6h5v6" />
+                  </svg>
+                  <span>Фото объекта</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Дом с керамической черепицей</h3>
+                <p class="project-card__place">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Рязанская область
+                </p>
+                <dl class="project-card__specs">
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Площадь</dt>
+                    <dd class="project-card__spec-value">290 м²</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Срок</dt>
+                    <dd class="project-card__spec-value">25 дней</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Год</dt>
+                    <dd class="project-card__spec-value">2023</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- 6 -->
+            <article class="project-card" data-cat="repair">
+              <div class="project-card__media">
+                <span class="project-card__badge">Ремонт</span>
+                <div class="project-card__placeholder">
+                  <svg
+                    width="44"
+                    height="44"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.8 2.8 0 0 1-4-4z" />
+                    <path d="M6.5 2.5 9 5a2 2 0 0 1-2 3.5L4.5 6" />
+                  </svg>
+                  <span>Фото объекта</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Ремонт протечек у дымохода</h3>
+                <p class="project-card__place">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Подольск
+                </p>
+                <dl class="project-card__specs">
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Площадь</dt>
+                    <dd class="project-card__spec-value">120 м²</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Срок</dt>
+                    <dd class="project-card__spec-value">3 дня</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Год</dt>
+                    <dd class="project-card__spec-value">2025</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <div class="portfolio__more">
+            <p class="portfolio__more-text">
+              Показываем объекты только с разрешения заказчиков. Ещё десятки крыш — в архиве,
+              покажем при встрече.
+            </p>
+            <a href="#pricing" class="portfolio__more-link">
+              Хочу такую же крышу
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
