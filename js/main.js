@@ -1,10 +1,12 @@
 'use strict';
 
 import { initMenu } from './modules/menu.js';
+import { initGallery } from './modules/gallery.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initMenu();
+  initGallery();
 });
 
 function initHeader() {
