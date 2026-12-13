@@ -1,0 +1,289 @@
+/* ==========================================================================
+   DOC — страницы юридических документов (политика, согласие, договор)
+   ========================================================================== */
+
+.doc-header {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+}
+
+.doc-header__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+}
+
+.doc-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  align-self: flex-start;
+  color: var(--color-text-inverse);
+  transition: opacity var(--transition);
+}
+
+.doc-header__brand:hover {
+  opacity: 0.85;
+}
+
+.doc-header__logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+}
+
+.doc-header__logo svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.doc-header__brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.doc-header__brand-title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.doc-header__brand-desc {
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+  color: var(--color-text-inverse-muted);
+}
+
+.doc-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.doc-header__link {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-inverse-muted);
+  transition: color var(--transition);
+}
+
+.doc-header__link:hover {
+  color: var(--color-accent-on-dark);
+}
+
+/* --------------------------------------------------------------------------
+   САМ ДОКУМЕНТ
+   -------------------------------------------------------------------------- */
+
+.doc {
+  padding: var(--space-6) 0 var(--space-8);
+  background-color: var(--color-bg);
+}
+
+.doc__container {
+  max-width: 860px;
+}
+
+.doc__article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.doc__breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.doc__breadcrumbs a {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.doc__breadcrumbs a:hover {
+  color: var(--color-accent);
+}
+
+.doc__title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.doc__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-accent-light);
+  background-color: var(--color-bg-alt);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.doc__lead {
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   ТЕЛО ДОКУМЕНТА
+   -------------------------------------------------------------------------- */
+
+.doc__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+.doc__body h2 {
+  margin-top: var(--space-5);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+  color: var(--color-text);
+  scroll-margin-top: 90px;
+}
+
+.doc__body h2:first-child {
+  margin-top: 0;
+}
+
+.doc__body p {
+  margin: 0;
+}
+
+.doc__body strong {
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.doc__body ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.doc__body li::marker {
+  color: var(--color-accent-light);
+}
+
+.doc__body a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   ТАБЛИЦЫ В ДОКУМЕНТЕ
+   -------------------------------------------------------------------------- */
+
+.doc__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.doc__table th,
+.doc__table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.doc__table tr:last-child th,
+.doc__table tr:last-child td {
+  border-bottom: none;
+}
+
+.doc__table thead th {
+  background-color: var(--color-bg-alt);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc__table tbody th {
+  width: 32%;
+  background-color: var(--color-bg-alt);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.doc__table td {
+  color: var(--color-text-muted);
+}
+
+.doc__footer-line {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   ПЛАНШЕТ+
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  .doc-header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+
+  .doc-header__nav {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .doc {
+    padding: var(--space-8) 0 var(--space-9);
+  }
+
+  .doc__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .doc__body {
+    font-size: var(--fs-base);
+  }
+
+  .doc__body h2 {
+    font-size: var(--fs-xl);
+    margin-top: var(--space-6);
+  }
+}
