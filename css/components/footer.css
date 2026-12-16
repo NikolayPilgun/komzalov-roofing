@@ -1,24 +1,32 @@
 /* ==========================================================================
    FOOTER — подвал сайта
    Тёмный, как секция «Технологии»: замыкает страницу в рамку.
+   Все цвета — из дизайн-токенов (:root в tokens.css).
    ========================================================================== */
 
 .footer {
   background-color: var(--color-bg-dark);
   color: var(--color-text-inverse);
-  padding-top: var(--space-7);
+  padding-top: var(--space-7, 2rem);
 }
 
-/* --------------------------------------------------------------------------
+/* Доступный фокус (WCAG 2.4.7, 1.4.11) */
+.footer a:focus-visible {
+  outline: 2px solid var(--color-accent-on-dark);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
    ВЕРХНИЙ БЛОК: бренд + колонки ссылок
-   -------------------------------------------------------------------------- */
+   ========================================================================== */
 
 .footer__top {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   padding-bottom: var(--space-6);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-inverse) 12%, transparent);
 }
 
 /* ------------------------- Бренд ------------------------- */
@@ -35,6 +43,7 @@
   align-items: center;
   gap: var(--space-3);
   align-self: flex-start;
+  min-height: 44px;
   color: var(--color-text-inverse);
   transition: opacity var(--transition);
 }
@@ -55,6 +64,7 @@
 .footer__logo-icon svg {
   width: 100%;
   height: auto;
+  aspect-ratio: 500 / 270;
   display: block;
 }
 
@@ -66,6 +76,7 @@
 }
 
 .footer__brand-title {
+  font-family: var(--font-heading);
   font-size: var(--fs-md);
   font-weight: var(--fw-extrabold);
   line-height: 1.15;
@@ -73,6 +84,7 @@
 }
 
 .footer__brand-desc {
+  font-family: var(--font-base);
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
   line-height: 1.3;
@@ -80,9 +92,11 @@
 }
 
 .footer__brand-text {
+  font-family: var(--font-base);
   font-size: var(--fs-sm);
   line-height: 1.65;
   color: var(--color-text-inverse-dim);
+  margin: 0;
 }
 
 /* ------------------------- Колонки ссылок ------------------------- */
@@ -101,49 +115,74 @@
 }
 
 .footer__col-title {
+  font-family: var(--font-heading);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-accent-on-dark);
-  margin-bottom: var(--space-1);
+  margin: 0 0 var(--space-1);
 }
 
 .footer__list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer__list li {
+  margin: 0;
 }
 
 .footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px; /* WCAG 2.5.8: минимальная цель */
+  font-family: var(--font-base);
   font-size: var(--fs-sm);
   line-height: 1.4;
   color: var(--color-text-inverse-muted);
   transition: color var(--transition);
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .footer__link:hover {
   color: var(--color-accent-on-dark);
 }
 
-/* --------------------------------------------------------------------------
-   БЛОК КОНТАКТОВ
-   -------------------------------------------------------------------------- */
+/* ------------------------- Контакты ------------------------- */
+
+.footer__list--contacts {
+  gap: var(--space-3);
+}
 
 .footer__contact {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  min-width: 0;
 }
 
 .footer__contact-value {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-family: var(--font-base);
   font-size: var(--fs-base);
   font-weight: var(--fw-semibold);
   line-height: 1.35;
   color: var(--color-text-inverse);
   font-variant-numeric: tabular-nums;
   transition: color var(--transition);
+  overflow-wrap: anywhere;
+}
+
+.footer__contact-value--text {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
 }
 
 a.footer__contact-value:hover {
@@ -151,19 +190,20 @@ a.footer__contact-value:hover {
 }
 
 .footer__contact-note {
+  font-family: var(--font-base);
   font-size: var(--fs-xs);
   line-height: 1.5;
   color: var(--color-text-inverse-dim);
 }
 
-/* --------------------------------------------------------------------------
-   НИЖНЯЯ СТРОКА: копирайт и реквизиты
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   НИЖНИЙ БЛОК — аккуратная сетка
+   ========================================================================== */
 
 .footer__bottom {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
   padding: var(--space-5) 0;
 }
 
@@ -174,24 +214,54 @@ a.footer__contact-value:hover {
 }
 
 .footer__copy {
+  font-family: var(--font-base);
   font-size: var(--fs-xs);
   line-height: 1.5;
   color: var(--color-text-inverse-muted);
+  margin: 0;
 }
 
 .footer__requisites {
+  font-family: var(--font-base);
   font-size: var(--fs-xs);
   line-height: 1.5;
   color: var(--color-text-inverse-dim);
+  margin: 0;
 }
 
-/* ------------------------- Дисклеймер ------------------------- */
+/* Правовые ссылки */
+.footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
 
+.footer__meta-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-family: var(--font-base);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--color-text-inverse-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.footer__meta-link:hover {
+  color: var(--color-accent-on-dark);
+}
+
+/* Дисклеймер */
 .footer__disclaimer {
+  font-family: var(--font-base);
   font-size: var(--fs-xs);
   line-height: 1.55;
   color: var(--color-text-inverse-dim);
   max-width: 78ch;
+  margin: 0;
+  padding-bottom: var(--space-6);
 }
 
 /* ==========================================================================
@@ -218,7 +288,7 @@ a.footer__contact-value:hover {
     grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
     gap: var(--space-8);
     align-items: start;
-    padding-bottom: var(--space-7);
+    padding-bottom: var(--space-7, 2rem);
   }
 
   .footer__nav {
@@ -226,7 +296,20 @@ a.footer__contact-value:hover {
     gap: var(--space-6) var(--space-5);
   }
 
+  /* Копирайт слева, правовые ссылки справа */
   .footer__bottom {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-6);
     padding: var(--space-6) 0 var(--space-4);
+    border-top: 1px solid color-mix(in srgb, var(--color-text-inverse) 12%, transparent);
+  }
+
+  .footer__meta {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+    text-align: right;
   }
 }
