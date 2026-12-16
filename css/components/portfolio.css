@@ -1,7 +1,7 @@
 /* ==========================================================================
    PORTFOLIO — секция «Объекты»
    Mobile First: 1 колонка → 2 планшет → 3 десктоп.
-   Фильтр на radio-инпутах: работает без JS.
+   Фильтр на radio: инпуты стоят ПЕРЕД сеткой, поэтому ~ работает.
    ========================================================================== */
 
 .portfolio {
@@ -50,8 +50,20 @@
 }
 
 /* --------------------------------------------------------------------------
-   ФИЛЬТР — radio спрятаны, метки работают как кнопки
+   ФИЛЬТР
    -------------------------------------------------------------------------- */
+
+.portfolio__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 .portfolio__filter {
   display: flex;
@@ -60,24 +72,10 @@
   margin-bottom: var(--space-5);
   padding-bottom: var(--space-1);
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
 
 .portfolio__filter::-webkit-scrollbar {
   display: none;
-}
-
-.portfolio__radio {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
 }
 
 .portfolio__filter-btn {
@@ -105,13 +103,18 @@
   color: var(--color-text);
 }
 
-.portfolio__radio:checked + .portfolio__filter-btn {
+/* активная кнопка: инпут → блок меток → нужная метка */
+#filter-all:checked ~ .portfolio__filter [for='filter-all'],
+#filter-pitched:checked ~ .portfolio__filter [for='filter-pitched'],
+#filter-flat:checked ~ .portfolio__filter [for='filter-flat'] {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-text-inverse);
 }
 
-.portfolio__radio:focus-visible + .portfolio__filter-btn {
+#filter-all:focus-visible ~ .portfolio__filter [for='filter-all'],
+#filter-pitched:focus-visible ~ .portfolio__filter [for='filter-pitched'],
+#filter-flat:focus-visible ~ .portfolio__filter [for='filter-flat'] {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
@@ -124,6 +127,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-4);
+  align-items: stretch;
 }
 
 /* --------------------------------------------------------------------------
@@ -169,35 +173,6 @@
   transform: scale(1.04);
 }
 
-/* --- Заглушка: пока нет фото --- */
-.project-card__placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  width: 100%;
-  height: 100%;
-  padding: var(--space-4);
-  background-color: var(--color-bg-dark-2);
-  background-image:
-    radial-gradient(circle at 30% 20%, rgba(43, 107, 165, 0.28) 0%, transparent 55%),
-    radial-gradient(circle at 75% 85%, rgba(18, 171, 133, 0.22) 0%, transparent 60%);
-  color: var(--color-text-inverse-dim);
-  text-align: center;
-}
-
-.project-card__placeholder svg {
-  opacity: 0.65;
-}
-
-.project-card__placeholder span {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 /* Бейдж категории на фото */
 .project-card__badge {
   position: absolute;
@@ -216,6 +191,7 @@
 /* Тело карточки */
 .project-card__body {
   display: flex;
+  flex: 1; /* растягивается на всю высоту карточки */
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-4);
@@ -241,12 +217,12 @@
   opacity: 0.7;
 }
 
-/* Характеристики объекта */
+/* Характеристики объекта — всегда прижаты к низу */
 .project-card__specs {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
-  margin-top: var(--space-2);
   padding-top: var(--space-3);
   border-top: 1px solid var(--color-border);
 }
@@ -276,7 +252,6 @@
 .portfolio__more {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: var(--space-3);
   margin-top: var(--space-6);
   padding-top: var(--space-5);
@@ -308,27 +283,19 @@
 }
 
 /* ==========================================================================
-   ЛОГИКА ФИЛЬТРА — прячем только на десктопе и планшете,
-   где фильтр имеет смысл. На мобильном тоже работает.
+   ЛОГИКА ФИЛЬТРА
+   Инпуты → .portfolio__filter → .portfolio__grid, поэтому ~ работает
    ========================================================================== */
 
-/* Все */
 #filter-all:checked ~ .portfolio__grid .project-card {
   display: flex;
 }
 
-/* Скатные */
 #filter-pitched:checked ~ .portfolio__grid .project-card:not([data-cat='pitched']) {
   display: none;
 }
 
-/* Плоские */
 #filter-flat:checked ~ .portfolio__grid .project-card:not([data-cat='flat']) {
-  display: none;
-}
-
-/* Ремонт */
-#filter-repair:checked ~ .portfolio__grid .project-card:not([data-cat='repair']) {
   display: none;
 }
 

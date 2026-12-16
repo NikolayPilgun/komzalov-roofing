@@ -2,11 +2,13 @@
 
 import { initMenu } from './modules/menu.js';
 import { initGallery } from './modules/gallery.js';
+import { initLightbox } from './modules/lightbox.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initMenu();
   initGallery();
+  initLightbox();
 });
 
 function initHeader() {

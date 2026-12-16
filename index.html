@@ -7,37 +7,37 @@
     <meta name="format-detection" content="telephone=no" />
 
     <!-- SEO -->
-    <title>ИП Комзалов — кровельные работы.</title>
+    <title>ИП Иванов — кровельные работы.</title>
     <meta
       name="description"
-      content="Строительство, ремонт и обслуживание крыш любой сложности. Опытные мастера, гарантия качества, бесплатный расчёт стоимости. ИП Комзалов Илья Александрович."
+      content="Строительство, ремонт и обслуживание крыш любой сложности. Опытные мастера, гарантия качества, бесплатный расчёт стоимости. ИП Иванов И.И."
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://komzalov.ru/" />
+    <link rel="canonical" href="https://ivanov.ru/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ИП Комзалов" />
-    <meta property="og:title" content="ИП Комзалов — кровельные и строительно-монтажные работы" />
+    <meta property="og:site_name" content="ИП Иванов" />
+    <meta property="og:title" content="ИП Иванов — кровельные и строительно-монтажные работы" />
     <meta
       property="og:description"
       content="Монтаж, ремонт и обслуживание крыш любой сложности. Расчёт стоимости за 5 минут."
     />
-    <meta property="og:image" content="https://komzalov.ru/assets/images/og-cover.jpg" />
+    <meta property="og:image" content="https://ivanov.ru/assets/images/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Кровельные работы ИП Комзалов" />
-    <meta property="og:url" content="https://komzalov.ru/" />
+    <meta property="og:image:alt" content="Кровельные работы ИП Иванов" />
+    <meta property="og:url" content="https://ivanov.ru/" />
     <meta property="og:locale" content="ru_RU" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ИП Комзалов — кровельные и строительно-монтажные работы" />
+    <meta name="twitter:title" content="ИП Иванов — кровельные и строительно-монтажные работы" />
     <meta
       name="twitter:description"
       content="Монтаж, ремонт и обслуживание крыш любой сложности. Расчёт стоимости за 5 минут."
     />
-    <meta name="twitter:image" content="https://komzalov.ru/assets/images/og-cover.jpg" />
+    <meta name="twitter:image" content="https://ivanov.ru/assets/images/og-cover.jpg" />
 
     <!-- Предзагрузка основного шрифта -->
     <link
@@ -65,7 +65,7 @@
     <header class="header" id="header">
       <div class="container header__container">
         <!-- 1. Логотип в шапке (HTML) -->
-        <a href="./" class="header__brand" aria-label="ИП Комзалов Илья Александрович — на главную">
+        <a href="./" class="header__brand" aria-label="ИП Иванов И.И. — на главную">
           <span class="header__logo-icon" aria-hidden="true">
             <svg
               width="34"
@@ -163,7 +163,7 @@
           </span>
 
           <span class="header__brand-info">
-            <span class="header__brand-title">ИП Комзалов</span>
+            <span class="header__brand-title">ИП Иванов</span>
             <span class="header__brand-desc">Кровельные системы и СМР</span>
           </span>
         </a>
@@ -271,7 +271,7 @@
             <img
               class="hero__image"
               src="./assets/images/hero/hero-img.png"
-              alt="Илья Комзалов на действующем объекте: монтаж стропильной системы частного дома"
+              alt="Иванов И.И. на действующем объекте: монтаж стропильной системы частного дома"
               width="900"
               height="1200"
               fetchpriority="high"
@@ -280,7 +280,7 @@
           </figure>
 
           <div class="hero__body">
-            <p class="hero__eyebrow">ИП Комзалов Илья Александрович</p>
+            <p class="hero__eyebrow">ИП Иванов И.И.</p>
 
             <h1 class="hero__title" id="hero-title">
               Строительство, ремонт и обслуживание крыш
@@ -882,7 +882,7 @@
           </div>
         </div>
       </section>
-      <!-- ===== Process ===== -->
+      <!-- ===== Portfolio ===== -->
       <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
         <div class="container">
           <header class="portfolio__head">
@@ -894,240 +894,44 @@
             </p>
           </header>
 
-          <!-- Фильтр: radio + label -->
+          <!-- скрытые radio стоят ПЕРЕД сеткой, поэтому ~ до неё достаёт -->
+          <input
+            class="portfolio__radio"
+            type="radio"
+            name="portfolio-filter"
+            id="filter-all"
+            checked
+          />
+          <input
+            class="portfolio__radio"
+            type="radio"
+            name="portfolio-filter"
+            id="filter-pitched"
+          />
+          <input class="portfolio__radio" type="radio" name="portfolio-filter" id="filter-flat" />
+
           <div class="portfolio__filter" role="group" aria-label="Фильтр объектов по типу кровли">
-            <input
-              class="portfolio__radio"
-              type="radio"
-              name="portfolio-filter"
-              id="filter-all"
-              checked
-            />
             <label class="portfolio__filter-btn" for="filter-all">Все</label>
-
-            <input
-              class="portfolio__radio"
-              type="radio"
-              name="portfolio-filter"
-              id="filter-pitched"
-            />
             <label class="portfolio__filter-btn" for="filter-pitched">Скатные</label>
-
-            <input class="portfolio__radio" type="radio" name="portfolio-filter" id="filter-flat" />
             <label class="portfolio__filter-btn" for="filter-flat">Плоские</label>
-
-            <input
-              class="portfolio__radio"
-              type="radio"
-              name="portfolio-filter"
-              id="filter-repair"
-            />
-            <label class="portfolio__filter-btn" for="filter-repair">Ремонт</label>
           </div>
 
-          <!-- Сетка: должна идти сразу после radio-инпутов, селектор ~ -->
           <div class="portfolio__grid">
-            <!-- 1 -->
-            <article class="project-card" data-cat="pitched">
-              <div class="project-card__media">
-                <span class="project-card__badge">Скатная</span>
-                <div class="project-card__placeholder">
-                  <svg
-                    width="44"
-                    height="44"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 11L12 3l10 8" />
-                    <path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
-                    <path d="M9.5 21v-6h5v6" />
-                  </svg>
-                  <span>Фото объекта</span>
-                </div>
-              </div>
-              <div class="project-card__body">
-                <h3 class="project-card__title">Коттедж с фальцевой кровлей</h3>
-                <p class="project-card__place">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  Московская область
-                </p>
-                <dl class="project-card__specs">
-                  <div class="project-card__spec">
-                    <dt class="project-card__spec-label">Площадь</dt>
-                    <dd class="project-card__spec-value">240 м²</dd>
-                  </div>
-                  <div class="project-card__spec">
-                    <dt class="project-card__spec-label">Срок</dt>
-                    <dd class="project-card__spec-value">18 дней</dd>
-                  </div>
-                  <div class="project-card__spec">
-                    <dt class="project-card__spec-label">Год</dt>
-                    <dd class="project-card__spec-value">2024</dd>
-                  </div>
-                </dl>
-              </div>
-            </article>
-
-            <!-- 2 -->
-            <article class="project-card" data-cat="repair">
-              <div class="project-card__media">
-                <span class="project-card__badge">Ремонт</span>
-                <div class="project-card__placeholder">
-                  <svg
-                    width="44"
-                    height="44"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.8 2.8 0 0 1-4-4z" />
-                    <path d="M6.5 2.5 9 5a2 2 0 0 1-2 3.5L4.5 6" />
-                  </svg>
-                  <span>Фото объекта</span>
-                </div>
-              </div>
-              <div class="project-card__body">
-                <h3 class="project-card__title">Замена покрытия после града</h3>
-                <p class="project-card__place">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  Калужская область
-                </p>
-                <dl class="project-card__specs">
-                  <div class="project-card__spec">
-                    <dt class="project-card__spec-label">Площадь</dt>
-                    <dd class="project-card__spec-value">160 м²</dd>
-                  </div>
-                  <div class="project-card__spec">
-                    <dt class="project-card__spec-label">Срок</dt>
-                    <dd class="project-card__spec-value">9 дней</dd>
-                  </div>
-                  <div class="project-card__spec">
-                    <dt class="project-card__spec-label">Год</dt>
-                    <dd class="project-card__spec-value">2025</dd>
-                  </div>
-                </dl>
-              </div>
-            </article>
-
-            <!-- 3 -->
-            <article class="project-card" data-cat="pitched">
-              <div class="project-card__media">
-                <span class="project-card__badge">Скатная</span>
-                <div class="project-card__placeholder">
-                  <svg
-                    width="44"
-                    height="44"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 11L12 3l10 8" />
-                    <path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
-                    <path d="M9.5 21v-6h5v6" />
-                  </svg>
-                  <span>Фото объекта</span>
-                </div>
-              </div>
-              <div class="project-card__body">
-                <h3 class="project-card__title">Мансарда с металлочерепицей</h3>
-                <p class="project-card__place">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  Тульская область
-                </p>
-                <dl class="project-card__specs">
-                  <div class="project-card__spec">
-                    <dt class="project-card__spec-label">Площадь</dt>
-                    <dd class="project-card__spec-value">185 м²</dd>
-                  </div>
-                  <div class="project-card__spec">
-                    <dt class="project-card__spec-label">Срок</dt>
-                    <dd class="project-card__spec-value">14 дней</dd>
-                  </div>
-                  <div class="project-card__spec">
-                    <dt class="project-card__spec-label">Год</dt>
-                    <dd class="project-card__spec-value">2024</dd>
-                  </div>
-                </dl>
-              </div>
-            </article>
-
-            <!-- 4 -->
             <article class="project-card" data-cat="flat">
               <div class="project-card__media">
                 <span class="project-card__badge">Плоская</span>
-                <div class="project-card__placeholder">
-                  <svg
-                    width="44"
-                    height="44"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="2.5" y="8" width="19" height="8" rx="1.5" />
-                    <path d="M7 8V6M12 8V6M17 8V6" />
-                    <path d="M5 16v3M19 16v3" />
-                  </svg>
-                  <span>Фото объекта</span>
-                </div>
+                <img
+                  class="project-card__img"
+                  src="./assets/images/portfolio/project-1.jpeg"
+                  alt="Дворец борьбы в Уфе"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div class="project-card__body">
-                <h3 class="project-card__title">Наплавляемая кровля склада</h3>
+                <h3 class="project-card__title">Дворец борьбы в Уфе</h3>
                 <p class="project-card__place">
                   <svg
                     width="14"
@@ -1143,50 +947,40 @@
                     <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
-                  Ногинск
+                  Уфа
                 </p>
                 <dl class="project-card__specs">
                   <div class="project-card__spec">
                     <dt class="project-card__spec-label">Площадь</dt>
-                    <dd class="project-card__spec-value">520 м²</dd>
+                    <dd class="project-card__spec-value">7000 м²</dd>
                   </div>
                   <div class="project-card__spec">
                     <dt class="project-card__spec-label">Срок</dt>
-                    <dd class="project-card__spec-value">22 дня</dd>
+                    <dd class="project-card__spec-value">123 дня</dd>
                   </div>
                   <div class="project-card__spec">
                     <dt class="project-card__spec-label">Год</dt>
-                    <dd class="project-card__spec-value">2025</dd>
+                    <dd class="project-card__spec-value">2024</dd>
                   </div>
                 </dl>
               </div>
             </article>
 
-            <!-- 5 -->
             <article class="project-card" data-cat="pitched">
               <div class="project-card__media">
-                <span class="project-card__badge">Скатная</span>
-                <div class="project-card__placeholder">
-                  <svg
-                    width="44"
-                    height="44"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 11L12 3l10 8" />
-                    <path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
-                    <path d="M9.5 21v-6h5v6" />
-                  </svg>
-                  <span>Фото объекта</span>
-                </div>
+                <span class="project-card__badge">Плоская</span>
+                <img
+                  class="project-card__img"
+                  src="./assets/images/portfolio/project-2.webp"
+                  alt="Межвузовский студенческий кампус в Уфе"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div class="project-card__body">
-                <h3 class="project-card__title">Дом с керамической черепицей</h3>
+                <h3 class="project-card__title">Межвузовский студенческий кампус в Уфе</h3>
                 <p class="project-card__place">
                   <svg
                     width="14"
@@ -1202,12 +996,159 @@
                     <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
-                  Рязанская область
+                  Уфа
                 </p>
                 <dl class="project-card__specs">
                   <div class="project-card__spec">
                     <dt class="project-card__spec-label">Площадь</dt>
-                    <dd class="project-card__spec-value">290 м²</dd>
+                    <dd class="project-card__spec-value">20000 м²</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Срок</dt>
+                    <dd class="project-card__spec-value">362 дня</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Год</dt>
+                    <dd class="project-card__spec-value">2026</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="project-card" data-cat="flat">
+              <div class="project-card__media">
+                <span class="project-card__badge">Плоская</span>
+                <img
+                  class="project-card__img"
+                  src="./assets/images/portfolio/project-3.jpg"
+                  alt="Гипермаркет Лента"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Гипермаркет Лента</h3>
+                <p class="project-card__place">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Уфа
+                </p>
+                <dl class="project-card__specs">
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Площадь</dt>
+                    <dd class="project-card__spec-value">5600 м²</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Срок</dt>
+                    <dd class="project-card__spec-value">64 дня</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Год</dt>
+                    <dd class="project-card__spec-value">2024</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="project-card" data-cat="flat">
+              <div class="project-card__media">
+                <span class="project-card__badge">Плоская</span>
+                <img
+                  class="project-card__img"
+                  src="./assets/images/portfolio/project-4.jpg"
+                  alt="Гипермаркет спортивных товаров «Декатлон»"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Гипермаркет спортивных товаров «Декатлон»</h3>
+                <p class="project-card__place">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Уфа
+                </p>
+                <dl class="project-card__specs">
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Площадь</dt>
+                    <dd class="project-card__spec-value">5120 м²</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Срок</dt>
+                    <dd class="project-card__spec-value">52 дня</dd>
+                  </div>
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Год</dt>
+                    <dd class="project-card__spec-value">2023</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="project-card" data-cat="flat">
+              <div class="project-card__media">
+                <span class="project-card__badge">Плоская</span>
+                <img
+                  class="project-card__img"
+                  src="./assets/images/portfolio/project-5.jpeg"
+                  alt="Максидом в Уфе"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Максидом</h3>
+                <p class="project-card__place">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Уфа
+                </p>
+                <dl class="project-card__specs">
+                  <div class="project-card__spec">
+                    <dt class="project-card__spec-label">Площадь</dt>
+                    <dd class="project-card__spec-value">2900 м²</dd>
                   </div>
                   <div class="project-card__spec">
                     <dt class="project-card__spec-label">Срок</dt>
@@ -1221,30 +1162,23 @@
               </div>
             </article>
 
-            <!-- 6 -->
-            <article class="project-card" data-cat="repair">
+            <article class="project-card" data-cat="flat">
               <div class="project-card__media">
-                <span class="project-card__badge">Ремонт</span>
-                <div class="project-card__placeholder">
-                  <svg
-                    width="44"
-                    height="44"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.8 2.8 0 0 1-4-4z" />
-                    <path d="M6.5 2.5 9 5a2 2 0 0 1-2 3.5L4.5 6" />
-                  </svg>
-                  <span>Фото объекта</span>
-                </div>
+                <span class="project-card__badge">Плоская</span>
+                <img
+                  class="project-card__img"
+                  src="./assets/images/portfolio/project-6.jpg"
+                  alt="Спортивный квартал «Архангел Михаил» в Екатеринбурге"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div class="project-card__body">
-                <h3 class="project-card__title">Ремонт протечек у дымохода</h3>
+                <h3 class="project-card__title">
+                  Спортивный квартал «Архангел Михаил» в Екатеринбурге
+                </h3>
                 <p class="project-card__place">
                   <svg
                     width="14"
@@ -1260,20 +1194,20 @@
                     <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
-                  Подольск
+                  Екатеринбург
                 </p>
                 <dl class="project-card__specs">
                   <div class="project-card__spec">
                     <dt class="project-card__spec-label">Площадь</dt>
-                    <dd class="project-card__spec-value">120 м²</dd>
+                    <dd class="project-card__spec-value">12000 м²</dd>
                   </div>
                   <div class="project-card__spec">
                     <dt class="project-card__spec-label">Срок</dt>
-                    <dd class="project-card__spec-value">3 дня</dd>
+                    <dd class="project-card__spec-value">123 дня</dd>
                   </div>
                   <div class="project-card__spec">
                     <dt class="project-card__spec-label">Год</dt>
-                    <dd class="project-card__spec-value">2025</dd>
+                    <dd class="project-card__spec-value">2022</dd>
                   </div>
                 </dl>
               </div>
@@ -1304,6 +1238,7 @@
           </div>
         </div>
       </section>
+
       <!-- ===== Technology ===== -->
       <section class="section technology" id="technology" aria-labelledby="technology-title">
         <div class="container">
@@ -2003,13 +1938,21 @@
                 >
                   <figure class="gallery__figure">
                     <div class="gallery__media">
-                      <img
-                        src="./assets/images/gallery/object-1.webp"
-                        alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
-                        loading="lazy"
-                        width="1200"
-                        height="900"
-                      />
+                      <a
+                        href="./assets/images/gallery/object-1.webp"
+                        data-lightbox="./assets/images/gallery/object-1.webp"
+                        data-lightbox-group="gallery"
+                        data-lightbox-caption="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
+                        class="gallery__zoom"
+                      >
+                        <img
+                          src="./assets/images/gallery/object-1.webp"
+                          alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
+                          loading="lazy"
+                          width="1200"
+                          height="900"
+                        />
+                      </a>
                     </div>
                     <figcaption class="gallery__caption">
                       <span class="gallery__caption-title">Скатная кровля, металлочерепица</span>
@@ -2029,13 +1972,21 @@
                 >
                   <figure class="gallery__figure">
                     <div class="gallery__media">
-                      <img
-                        src="./assets/images/gallery/object-2.webp"
-                        alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
-                        loading="lazy"
-                        width="1200"
-                        height="900"
-                      />
+                      <a
+                        href="./assets/images/gallery/object-2.webp"
+                        data-lightbox="./assets/images/gallery/object-2.webp"
+                        data-lightbox-group="gallery"
+                        data-lightbox-caption="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
+                        class="gallery__zoom"
+                      >
+                        <img
+                          src="./assets/images/gallery/object-2.webp"
+                          alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
+                          loading="lazy"
+                          width="1200"
+                          height="900"
+                        />
+                      </a>
                     </div>
                     <figcaption class="gallery__caption">
                       <span class="gallery__caption-title">Фальцевая кровля</span>
@@ -2055,13 +2006,21 @@
                 >
                   <figure class="gallery__figure">
                     <div class="gallery__media">
-                      <img
-                        src="./assets/images/gallery/object-3.jpg"
-                        alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
-                        loading="lazy"
-                        width="1200"
-                        height="900"
-                      />
+                      <a
+                        href="./assets/images/gallery/object-3.jpg"
+                        data-lightbox="./assets/images/gallery/object-3.jpg"
+                        data-lightbox-group="gallery"
+                        data-lightbox-caption="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
+                        class="gallery__zoom"
+                      >
+                        <img
+                          src="./assets/images/gallery/object-3.jpg"
+                          alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
+                          loading="lazy"
+                          width="1200"
+                          height="900"
+                        />
+                      </a>
                     </div>
                     <figcaption class="gallery__caption">
                       <span class="gallery__caption-title">Плоская кровля, ПВХ-мембрана</span>
@@ -2081,13 +2040,21 @@
                 >
                   <figure class="gallery__figure">
                     <div class="gallery__media">
-                      <img
-                        src="./assets/images/gallery/object-4.jpg"
-                        alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
-                        loading="lazy"
-                        width="1200"
-                        height="900"
-                      />
+                      <a
+                        href="./assets/images/gallery/object-4.jpg"
+                        data-lightbox="./assets/images/gallery/object-4.jpg"
+                        data-lightbox-group="gallery"
+                        data-lightbox-caption="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
+                        class="gallery__zoom"
+                      >
+                        <img
+                          src="./assets/images/gallery/object-4.jpg"
+                          alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
+                          loading="lazy"
+                          width="1200"
+                          height="900"
+                        />
+                      </a>
                     </div>
                     <figcaption class="gallery__caption">
                       <span class="gallery__caption-title">Мансарда с мансардными окнами</span>
@@ -2107,13 +2074,21 @@
                 >
                   <figure class="gallery__figure">
                     <div class="gallery__media">
-                      <img
-                        src="./assets/images/gallery/object-5.jpg"
-                        alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
-                        loading="lazy"
-                        width="1200"
-                        height="900"
-                      />
+                      <a
+                        href="./assets/images/gallery/object-5.jpg"
+                        data-lightbox="./assets/images/gallery/object-5.jpg"
+                        data-lightbox-group="gallery"
+                        data-lightbox-caption="Скатная кровля, металлочерепица. Объект: Истринский район, 180 м²"
+                        class="gallery__zoom"
+                      >
+                        <img
+                          src="./assets/images/gallery/object-5.jpg"
+                          alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
+                          loading="lazy"
+                          width="1200"
+                          height="900"
+                        />
+                      </a>
                     </div>
                     <figcaption class="gallery__caption">
                       <span class="gallery__caption-title">Водосточная система</span>
@@ -2133,13 +2108,21 @@
                 >
                   <figure class="gallery__figure">
                     <div class="gallery__media">
-                      <img
-                        src="./assets/images/gallery/object-6.jpg"
-                        alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
-                        loading="lazy"
-                        width="1200"
-                        height="900"
-                      />
+                      <a
+                        href="./assets/images/gallery/object-6.jpg"
+                        data-lightbox="./assets/images/gallery/object-6.jpg"
+                        data-lightbox-group="gallery"
+                        data-lightbox-caption="Скатная кровля, металлочерепица. Объект: Истринский район, 180 м²"
+                        class="gallery__zoom"
+                      >
+                        <img
+                          src="./assets/images/gallery/object-6.jpg"
+                          alt="Скатная кровля из металлочерепицы на частном доме, вид с улицы"
+                          loading="lazy"
+                          width="1200"
+                          height="900"
+                        />
+                      </a>
                     </div>
                     <figcaption class="gallery__caption">
                       <span class="gallery__caption-title">Снегозадержание и ограждение</span>
